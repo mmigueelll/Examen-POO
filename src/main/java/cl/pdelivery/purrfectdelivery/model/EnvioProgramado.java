@@ -5,14 +5,14 @@ import java.time.LocalDate;
 public class EnvioProgramado extends Pedido{
 
     private char jornadaEntrega;
-    private boolean requiereUrgencia;
-    boolean prioridadAlta;
+    private boolean requiereFirma;
+    private double porcentajeDescuento;
 
-    public EnvioProgramado(int idPedido, String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor, char jornadaEntrega, boolean requiereUrgencia, boolean prioridadAlta) {
+    public EnvioProgramado(int idPedido, String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor, char jornadaEntrega, boolean requiereFirma, double porcentajeDescuento) {
         super(idPedido, nombreCliente, direccion, costoBase, pesoKg, fechaRegistro, fechaEntrega, estadoPedido, repartidor);
         this.jornadaEntrega = jornadaEntrega;
-        this.requiereUrgencia = requiereUrgencia;
-        this.prioridadAlta = prioridadAlta;
+        this.requiereFirma = requiereFirma;
+        this.porcentajeDescuento = porcentajeDescuento;
     }
 
 
@@ -21,36 +21,33 @@ public class EnvioProgramado extends Pedido{
         return jornadaEntrega;
     }
 
-    public boolean isRequiereUrgencia() {
-        return requiereUrgencia;
+    public boolean isRequiereFirma() {
+        return requiereFirma;
     }
 
-    public boolean isPrioridadAlta() {
-        return prioridadAlta;
+    public double getPorcentajeDescuento() {
+        return porcentajeDescuento;
     }
-
-
     // SETTER
     public void setJornadaEntrega(char jornadaEntrega) {
         this.jornadaEntrega = jornadaEntrega;
     }
 
-    public void setRequiereUrgencia(boolean requiereUrgencia) {
-        this.requiereUrgencia = requiereUrgencia;
+    public void setRequiereFirma(boolean requiereFirma) {
+        this.requiereFirma = requiereFirma;
     }
 
-    public void setPrioridadAlta(boolean prioridadAlta) {
-        this.prioridadAlta = prioridadAlta;
+    public void setPorcentajeDescuento(double porcentajeDescuento) {
+        this.porcentajeDescuento = porcentajeDescuento;
     }
-
 
     // TO STRING
     @Override
     public String toString() {
         return super.toString() + "EnvioProgramado{" +
                 "jornadaEntrega=" + jornadaEntrega +
-                ", requiereUrgencia=" + requiereUrgencia +
-                ", prioridadAlta=" + prioridadAlta +
+                ", requiereFirma=" + requiereFirma +
+                ", porcentajeDescuento=" + porcentajeDescuento +
                 '}';
     }
 
