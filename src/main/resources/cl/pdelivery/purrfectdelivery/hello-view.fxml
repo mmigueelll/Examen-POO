@@ -3,14 +3,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.paint.*?>
-<?import javafx.scene.shape.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #cfffe5;" BorderPane.alignment="CENTER">
+      <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #E5FFF6;" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="401.0" layoutY="14.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="SISTEMA DE GESTIÓN DE ENVÍOS" textFill="#2f9a9c" />
-            <Label layoutX="474.0" layoutY="44.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Purrrfect Delivery">
+            <Label layoutX="16.0" layoutY="52.0" style="-fx-font-size: 12; -fx-font-weight: bold;" text="Sistema de Gestión de Envíos" textFill="#2f9a9c" />
+            <Label layoutX="14.0" layoutY="14.0" style="-fx-font-size: 30; -fx-font-weight: bold;" text="PURRRFECT DELIVERY">
                <textFill>
                   <LinearGradient endX="0.7345971563981042" endY="1.0" startY="1.0">
                      <stops>
@@ -26,29 +25,90 @@
                         </Stop>
                         <Stop offset="1.0">
                            <color>
-                              <Color red="0.19956140220165253" green="0.6761330366134644" blue="0.6842105388641357" />
+                              <Color red="0.20000000298023224" green="0.6745098233222961" blue="0.6823529601097107" />
                            </color>
                         </Stop>
                      </stops>
                   </LinearGradient>
                </textFill>
             </Label>
-            <Label layoutX="446.0" layoutY="119.0" text="Label" textFill="#b7fce1" />
-            <Label layoutX="407.0" layoutY="157.0" text="Label" textFill="#cfffe5" />
-            <TableView layoutX="402.0" layoutY="136.0" prefHeight="347.0" prefWidth="659.0">
+            <TableView layoutX="402.0" layoutY="138.0" prefHeight="485.0" prefWidth="685.0">
               <columns>
-                <TableColumn prefWidth="75.0" text="C1" />
-                <TableColumn prefWidth="75.0" text="C2" />
+                <TableColumn prefWidth="40.0" text="ID" />
+                <TableColumn prefWidth="98.0" text="TIPO" />
+                  <TableColumn prefWidth="200.0" text="NOMBRE CLIENTE" />
+                  <TableColumn prefWidth="138.0" text="RUT REPARTIDOR" />
+                  <TableColumn prefWidth="105.0" text="ESTADO" />
+                  <TableColumn prefWidth="103.0" text="COSTO TOTAL" />
               </columns>
             </TableView>
-            <Label layoutX="642.0" layoutY="119.0" text="Costo total entre envíos: " />
-            <Label layoutX="401.0" layoutY="119.0" text="Total de envíos registrados: " />
-            <Button layoutX="874.0" layoutY="548.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="144.0" style="-fx-border-radius: 5; -fx-background-radius: 5;" text="Ir a registrar &gt;&gt;&gt;" />
-            <Line endX="59.0" layoutX="1000.0" layoutY="504.0" startX="-168.0" strokeWidth="0.5" />
-            <Line endX="100.0" layoutX="959.0" layoutY="612.0" startX="-126.0" strokeWidth="0.5" />
-            <Line endX="100.0" layoutX="732.0" layoutY="612.0" startX="100.0" startY="-107.0" strokeWidth="0.5" />
-            <Line endX="17.5" endY="-54.5" layoutX="1042.0" layoutY="559.0" startX="17.5" startY="52.5" strokeWidth="0.5" />
-            <Label layoutX="889.0" layoutY="514.0" style="-fx-font-weight: bold; -fx-font-size: 13;" text="REGISTRAR ENVÍO" textFill="#2f9a9c" />
+            <Pane layoutX="14.0" layoutY="78.0" prefHeight="711.0" prefWidth="370.0" style="-fx-border-color: gray; -fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #EDFFFA;">
+               <children>
+                  <Button layoutX="295.0" layoutY="14.0" mnemonicParsing="false" prefHeight="27.0" prefWidth="67.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="LIMPIAR" />
+                  <Button layoutX="14.0" layoutY="671.0" mnemonicParsing="false" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="MODIFICAR" />
+                  <Button layoutX="277.0" layoutY="671.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="79.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="ELIMINAR" />
+               </children></Pane>
+            <Pane layoutX="402.0" layoutY="673.0" prefHeight="116.0" prefWidth="230.0" style="-fx-border-color: gray; -fx-background-radius: 12; -fx-border-radius: 12; -fx-background-color: #EDFFFA;">
+               <children>
+                  <Button layoutX="45.0" layoutY="62.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="144.0" style="-fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 15;" text="Ir a registrar &gt;&gt;&gt;" />
+                  <Label layoutX="52.0" layoutY="14.0" style="-fx-font-weight: bold; -fx-font-size: 15;" text="REGISTRAR ENVÍO" textFill="#2f9a9c" />
+               </children></Pane>
+            <TextField layoutX="420.0" layoutY="110.0" prefHeight="25.0" prefWidth="583.0" promptText="Ingrese ID a buscar" />
+            <Button layoutX="1007.0" layoutY="110.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="80.0" text="BUSCAR" />
+            <Label layoutX="402.0" layoutY="78.0" style="-fx-font-size: 18; -fx-font-weight: bold;" text="Listado de Envíos Registrados">
+               <textFill>
+                  <LinearGradient endX="0.7345971563981042" endY="1.0" startY="1.0">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.18323586881160736" green="0.6111679673194885" blue="0.6184210777282715" />
+                           </color>
+                        </Stop>
+                        <Stop offset="0.007662835249042145">
+                           <color>
+                              <Color red="0.18431372940540314" green="0.6117647290229797" blue="0.6196078658103943" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.20000000298023224" green="0.6745098233222961" blue="0.6823529601097107" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </textFill>
+            </Label>
+            <Label layoutX="402.0" layoutY="114.0" style="-fx-font-size: 12; -fx-font-weight: bold;" text="ID">
+               <textFill>
+                  <LinearGradient endX="0.7345971563981042" endY="1.0" startY="1.0">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.18323586881160736" green="0.6111679673194885" blue="0.6184210777282715" />
+                           </color>
+                        </Stop>
+                        <Stop offset="0.007662835249042145">
+                           <color>
+                              <Color red="0.18431372940540314" green="0.6117647290229797" blue="0.6196078658103943" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.20000000298023224" green="0.6745098233222961" blue="0.6823529601097107" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </textFill>
+            </Label>
+            <Pane layoutX="402.0" layoutY="622.0" prefHeight="38.0" prefWidth="685.0" style="-fx-border-color: #e0e0e0; -fx-background-color: white;">
+               <children>
+                  <Label layoutX="406.0" layoutY="11.0" text="Costo total entre envíos: " />
+                  <Label layoutX="222.0" layoutY="11.0" text="Total de envíos: " />
+                  <Label layoutX="14.0" layoutY="11.0" style="-fx-font-weight: bold; -fx-font-size: 12;" text="ESTADÍSTICAS DEL SISTEMA" textFill="#2f9a9c" />
+                  <Label layoutX="315.0" layoutY="11.0" text="0" />
+               </children>
+            </Pane>
          </children>
       </Pane>
    </center>
