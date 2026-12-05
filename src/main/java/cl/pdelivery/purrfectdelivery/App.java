@@ -11,7 +11,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 1120, 700);
+        Scene scene = new Scene(fxmlLoader.load(), 1120, 800);
         stage.setTitle("Sistema de gestión de envíos Purrrfect Delivery");
         stage.setScene(scene);
         stage.show();
