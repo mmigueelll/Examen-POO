@@ -31,11 +31,19 @@ public class EnvioExpress extends Pedido{
 
     // SETTER
     public void setTiempoTraslado(double tiempoTraslado) {
-        this.tiempoTraslado = tiempoTraslado;
+        if (this.tiempoTraslado > 0){
+            this.tiempoTraslado = tiempoTraslado;
+        } else {
+            System.err.println("Debe ingresar el tiempo de traslado.");
+        }
     }
 
     public void setRecargoUrgencia(double recargoUrgencia) {
-        this.recargoUrgencia = recargoUrgencia;
+        if (this.recargoUrgencia > 0){
+            this.recargoUrgencia = recargoUrgencia;
+        } else {
+            System.err.println("Debe ingresar el recargo de urgencia.");
+        }
     }
 
     public void setPrioridadAlta(boolean prioridadAlta) {
@@ -57,6 +65,11 @@ public class EnvioExpress extends Pedido{
     // METODOS
     @Override
     public double calcularTotal() {
+        return 0;
+    }
+
+    @Override
+    public double calcularCostoTotalIva() {
         return 0;
     }
 }

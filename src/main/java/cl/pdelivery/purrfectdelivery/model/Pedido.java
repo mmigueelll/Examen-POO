@@ -2,7 +2,7 @@ package cl.pdelivery.purrfectdelivery.model;
 
 import java.time.LocalDate;
 
-public abstract class Pedido {
+public abstract class Pedido implements CalcularIva{
 
     protected int idPedido;
     protected String nombreCliente;
@@ -70,31 +70,71 @@ public abstract class Pedido {
     }
 
     public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
+        if (!this.nombreCliente.isEmpty()){
+            this.nombreCliente = nombreCliente;
+        } else {
+            System.err.println("Debe ingresar el nombre del cliente.");
+        }
     }
 
     public void setDireccion(String direccion) {
-        this.direccion = direccion;
+        if (!this.direccion.isEmpty()){
+            this.direccion = direccion;
+        } else {
+            System.err.println("Debe ingresar la dirección.");
+        }
     }
 
     public void setCostoBase(double costoBase) {
-        this.costoBase = costoBase;
+        if (this.costoBase > 0){
+            this.costoBase = costoBase;
+        } else {
+            System.err.println("Debe ingresar el costo base.");
+        }
     }
 
     public void setPesoKg(double pesoKg) {
-        this.pesoKg = pesoKg;
+        if (this.pesoKg > 0){
+            this.pesoKg = pesoKg;
+        } else {
+            System.err.println("Debe ingresar el peso.");
+        }
     }
 
     public void setFechaRegistro(LocalDate fechaRegistro) {
-        this.fechaRegistro = fechaRegistro;
+        if (fechaRegistro == null){
+            System.err.println("Debe ingresar la fecha de registro");
+            return;
+        }
+
+        if (!fechaRegistro.isAfter(this.fechaEntrega)){
+            this.fechaRegistro = fechaRegistro;
+        } else {
+            System.err.println("La fecha de registro no puede ser después de la feha de entrega.");
+        }
     }
 
     public void setFechaEntrega(LocalDate fechaEntrega) {
-        this.fechaEntrega = fechaEntrega;
+        if (this.fechaEntrega == null){
+            System.err.println("Debe ingresar la fecha de entreda");
+            return;
+        }
+
+        if (!fechaEntrega.isBefore(this.fechaRegistro)) {
+            this.fechaEntrega = fechaEntrega;
+        } else {
+            System.err.println("La fecha de entrega no puede ser antes de la fecha de registro.");
+        }
     }
 
     public void setEstadoPedido(char estadoPedido) {
-        this.estadoPedido = estadoPedido;
+        if (estadoPedido == 'E' || estadoPedido == 'P' || estadoPedido == 'C' ||
+            estadoPedido == 'e' || estadoPedido == 'p' || estadoPedido == 'c')
+        {
+            this.estadoPedido = estadoPedido;
+        } else {
+            System.err.println("El Estado del pedido debe estar entre 'E', 'P' o 'C'.");
+        }
     }
 
     public void setRepartidor(Repartidor repartidor) {

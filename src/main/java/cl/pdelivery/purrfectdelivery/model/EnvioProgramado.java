@@ -30,7 +30,12 @@ public class EnvioProgramado extends Pedido{
     }
     // SETTER
     public void setJornadaEntrega(char jornadaEntrega) {
-        this.jornadaEntrega = jornadaEntrega;
+        if (this.jornadaEntrega == 'M' || this.jornadaEntrega == 'T' || this.jornadaEntrega == 'N' ||
+            this.jornadaEntrega == 'm' || this.jornadaEntrega == 't' || this.jornadaEntrega == 'n'){
+                this.jornadaEntrega = jornadaEntrega;
+        } else {
+            System.err.println("La jornada de entrega debe estar entre 'M', 'T' o 'N'.");
+        }
     }
 
     public void setRequiereFirma(boolean requiereFirma) {
@@ -38,7 +43,11 @@ public class EnvioProgramado extends Pedido{
     }
 
     public void setPorcentajeDescuento(double porcentajeDescuento) {
-        this.porcentajeDescuento = porcentajeDescuento;
+        if (this.porcentajeDescuento > 0){
+            this.porcentajeDescuento = porcentajeDescuento;
+        } else {
+            System.err.println("El porcentaje de entrega debe ser mayor a 0.");
+        }
     }
 
     // TO STRING
@@ -55,6 +64,11 @@ public class EnvioProgramado extends Pedido{
     // METODOS
     @Override
     public double calcularTotal() {
+        return 0;
+    }
+
+    @Override
+    public double calcularCostoTotalIva() {
         return 0;
     }
 }
