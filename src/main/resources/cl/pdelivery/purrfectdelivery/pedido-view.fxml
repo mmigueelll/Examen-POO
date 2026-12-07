@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.paint.Color?>
-<?import javafx.scene.paint.LinearGradient?>
-<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.pdelivery.purrfectdelivery.controller.PedidoController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.pdelivery.purrfectdelivery.controller.PedidoController">
    <center>
       <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #E5FFF6;" BorderPane.alignment="CENTER">
          <children>
@@ -51,9 +45,40 @@
             </TableView>
             <Pane layoutX="14.0" layoutY="78.0" prefHeight="711.0" prefWidth="370.0" style="-fx-border-color: gray; -fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #EDFFFA;">
                <children>
-                  <Button fx:id="buttonLimpiar" layoutX="295.0" layoutY="14.0" mnemonicParsing="false" onAction="#limpiar" prefHeight="27.0" prefWidth="67.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="LIMPIAR" />
-                  <Button fx:id="buttonModificar" layoutX="14.0" layoutY="671.0" mnemonicParsing="false" onAction="#modificarPedido" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="MODIFICAR" />
-                  <Button fx:id="buttonEliminar" layoutX="277.0" layoutY="671.0" mnemonicParsing="false" onAction="#eliminarPedido" prefHeight="25.0" prefWidth="79.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="ELIMINAR" />
+                  <Button fx:id="buttonLimpiar" layoutX="218.0" layoutY="9.0" mnemonicParsing="false" onAction="#limpiar" prefHeight="27.0" prefWidth="138.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="LIMPIAR FORMULARIO" />
+                  <Button fx:id="buttonModificar" disable="true" layoutX="14.0" layoutY="671.0" mnemonicParsing="false" onAction="#modificarPedido" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="MODIFICAR" />
+                  <Button fx:id="buttonEliminar" disable="true" layoutX="277.0" layoutY="671.0" mnemonicParsing="false" onAction="#eliminarPedido" prefHeight="25.0" prefWidth="79.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="ELIMINAR" />
+                  <Label layoutX="9.0" layoutY="14.0" style="-fx-font-weight: bold;" text="ID envío" />
+                  <TextField editable="false" layoutX="62.0" layoutY="10.0" prefHeight="25.0" prefWidth="98.0" />
+                  <Label layoutX="10.0" layoutY="53.0" text="Tipo de envío" />
+                  <ComboBox layoutX="10.0" layoutY="71.0" prefHeight="25.0" prefWidth="150.0" />
+                  <Label layoutX="10.0" layoutY="108.0" text="Nombre Cliente" />
+                  <TextField layoutX="10.0" layoutY="126.0" prefHeight="25.0" prefWidth="236.0" promptText="Ej: Mateo Gonzáles Silva" />
+                  <TextField layoutX="10.0" layoutY="179.0" prefHeight="25.0" prefWidth="236.0" promptText="Ej: Av. Concha y Toro 1340" />
+                  <Label layoutX="10.0" layoutY="162.0" text="Dirección" />
+                  <Label layoutX="10.0" layoutY="215.0" text="Costo base" />
+                  <TextField layoutX="10.0" layoutY="232.0" prefHeight="25.0" prefWidth="120.0" promptText="EJ: 40000" />
+                  <Label layoutX="10.0" layoutY="267.0" text="Peso (kg)" />
+                  <TextField layoutX="10.0" layoutY="284.0" prefHeight="25.0" prefWidth="120.0" promptText="Ej: 64.5" />
+                  <Label layoutX="10.0" layoutY="319.0" text="Fecha registro" />
+                  <DatePicker layoutX="10.0" layoutY="337.0" />
+                  <Label layoutX="10.0" layoutY="373.0" text="Fecha entrega" />
+                  <DatePicker layoutX="10.0" layoutY="391.0" />
+                  <Label layoutX="10.0" layoutY="427.0" text="Estado del envío" />
+                  <ComboBox layoutX="10.0" layoutY="444.0" prefWidth="150.0" />
+                  <Label disable="true" layoutX="10.0" layoutY="500.0" text="Tiempo traslado (minutos)" />
+                  <TextField disable="true" layoutX="10.0" layoutY="519.0" promptText="EJ: 120" />
+                  <Label disable="true" layoutX="10.0" layoutY="592.0" text="Recargo urgencia" />
+                  <CheckBox disable="true" layoutX="10.0" layoutY="559.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="108.0" text="¿Prioridad alta?" />
+                  <TextField disable="true" layoutX="10.0" layoutY="612.0" />
+                  <Line endX="-11.0" endY="14.0" layoutX="195.0" layoutY="490.0" opacity="0.2" startX="-11.0" startY="152.0" />
+                  <Label disable="true" layoutX="210.0" layoutY="500.0" text="Jornada entrega" />
+                  <ComboBox disable="true" layoutX="210.0" layoutY="519.0" prefWidth="150.0" />
+                  <CheckBox disable="true" layoutX="210.0" layoutY="559.0" mnemonicParsing="false" text="¿Requiere firma?" />
+                  <Label disable="true" layoutX="210.0" layoutY="592.0" text="Porcentaje descuento" />
+                  <TextField disable="true" layoutX="210.0" layoutY="612.0" />
+                  <Line endX="185.0" layoutX="185.0" layoutY="43.0" opacity="0.2" startX="-185.0" />
+                  <Line endX="185.0" layoutX="185.0" layoutY="657.0" opacity="0.2" startX="-185.0" />
                </children></Pane>
             <Pane layoutX="402.0" layoutY="673.0" prefHeight="116.0" prefWidth="230.0" style="-fx-border-color: gray; -fx-background-radius: 12; -fx-border-radius: 12; -fx-background-color: #EDFFFA;">
                <children>
@@ -113,7 +138,8 @@
                   <Label layoutX="406.0" layoutY="11.0" text="Costo total entre envíos: " />
                   <Label layoutX="222.0" layoutY="11.0" text="Total de envíos: " />
                   <Label layoutX="14.0" layoutY="11.0" style="-fx-font-weight: bold; -fx-font-size: 12;" text="ESTADÍSTICAS DEL SISTEMA" textFill="#2f9a9c" />
-                  <Label layoutX="315.0" layoutY="11.0" text="0" />
+                  <Label layoutX="308.0" layoutY="11.0" text="0" />
+                  <Label layoutX="538.0" layoutY="11.0" text="\$0" />
                </children>
             </Pane>
          </children>

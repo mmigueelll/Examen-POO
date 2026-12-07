@@ -10,9 +10,9 @@ public class EnvioProgramado extends Pedido{
 
     public EnvioProgramado(int idPedido, String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor, char jornadaEntrega, boolean requiereFirma, double porcentajeDescuento) {
         super(idPedido, nombreCliente, direccion, costoBase, pesoKg, fechaRegistro, fechaEntrega, estadoPedido, repartidor);
-        this.jornadaEntrega = jornadaEntrega;
+        setJornadaEntrega(jornadaEntrega);
         this.requiereFirma = requiereFirma;
-        this.porcentajeDescuento = porcentajeDescuento;
+        setPorcentajeDescuento(porcentajeDescuento);
     }
 
 
@@ -30,8 +30,8 @@ public class EnvioProgramado extends Pedido{
     }
     // SETTER
     public void setJornadaEntrega(char jornadaEntrega) {
-        if (this.jornadaEntrega == 'M' || this.jornadaEntrega == 'T' || this.jornadaEntrega == 'N' ||
-            this.jornadaEntrega == 'm' || this.jornadaEntrega == 't' || this.jornadaEntrega == 'n'){
+        if (jornadaEntrega == 'M' || jornadaEntrega == 'T' || jornadaEntrega == 'N' ||
+            jornadaEntrega == 'm' || jornadaEntrega == 't' || jornadaEntrega == 'n'){
                 this.jornadaEntrega = jornadaEntrega;
         } else {
             System.err.println("La jornada de entrega debe estar entre 'M', 'T' o 'N'.");
@@ -43,10 +43,10 @@ public class EnvioProgramado extends Pedido{
     }
 
     public void setPorcentajeDescuento(double porcentajeDescuento) {
-        if (this.porcentajeDescuento > 0){
+        if (porcentajeDescuento >= 0 && porcentajeDescuento <= 100){
             this.porcentajeDescuento = porcentajeDescuento;
         } else {
-            System.err.println("El porcentaje de entrega debe ser mayor a 0.");
+            System.err.println("El porcentaje de descuento debe estar entre 0 y 100.");
         }
     }
 
@@ -64,11 +64,8 @@ public class EnvioProgramado extends Pedido{
     // METODOS
     @Override
     public double calcularTotal() {
-        return 0;
-    }
+        double costoTotal = super.costoBase - (super.costoBase * (porcentajeDescuento/100));
 
-    @Override
-    public double calcularCostoTotalIva() {
-        return 0;
+        return costoTotal;
     }
 }

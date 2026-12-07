@@ -16,13 +16,13 @@ public abstract class Pedido implements CalcularIva{
 
     public Pedido(int idPedido, String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor) {
         this.idPedido = idPedido;
-        this.nombreCliente = nombreCliente;
-        this.direccion = direccion;
-        this.costoBase = costoBase;
-        this.pesoKg = pesoKg;
-        this.fechaRegistro = fechaRegistro;
-        this.fechaEntrega = fechaEntrega;
-        this.estadoPedido = estadoPedido;
+        setNombreCliente(nombreCliente);
+        setDireccion(direccion);
+        setCostoBase(costoBase);
+        setPesoKg(pesoKg);
+        setFechaRegistro(fechaRegistro);
+        setFechaEntrega(fechaEntrega);
+        setEstadoPedido(estadoPedido);
         this.repartidor = repartidor;
     }
 
@@ -70,7 +70,7 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setNombreCliente(String nombreCliente) {
-        if (!this.nombreCliente.isEmpty()){
+        if (nombreCliente != null && !nombreCliente.isEmpty()){
             this.nombreCliente = nombreCliente;
         } else {
             System.err.println("Debe ingresar el nombre del cliente.");
@@ -78,7 +78,7 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setDireccion(String direccion) {
-        if (!this.direccion.isEmpty()){
+        if (direccion != null && !direccion.isEmpty()){
             this.direccion = direccion;
         } else {
             System.err.println("Debe ingresar la dirección.");
@@ -86,7 +86,7 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setCostoBase(double costoBase) {
-        if (this.costoBase > 0){
+        if (costoBase > 0){
             this.costoBase = costoBase;
         } else {
             System.err.println("Debe ingresar el costo base.");
@@ -94,7 +94,7 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setPesoKg(double pesoKg) {
-        if (this.pesoKg > 0){
+        if (pesoKg > 0){
             this.pesoKg = pesoKg;
         } else {
             System.err.println("Debe ingresar el peso.");
@@ -107,20 +107,25 @@ public abstract class Pedido implements CalcularIva{
             return;
         }
 
-        if (!fechaRegistro.isAfter(this.fechaEntrega)){
+        if (!fechaRegistro.isAfter(LocalDate.now())){
             this.fechaRegistro = fechaRegistro;
         } else {
-            System.err.println("La fecha de registro no puede ser después de la feha de entrega.");
+            System.err.println("La fecha de registro no puede ser posterior a la fecha actual.");
         }
     }
 
     public void setFechaEntrega(LocalDate fechaEntrega) {
-        if (this.fechaEntrega == null){
-            System.err.println("Debe ingresar la fecha de entreda");
+        if (this.fechaRegistro == null){
+            System.err.println("Debe ingresar una fecha de registro primero.");
             return;
         }
 
-        if (!fechaEntrega.isBefore(this.fechaRegistro)) {
+        if (fechaEntrega == null){
+            System.err.println("Debe ingresar la fecha de entrega.");
+            return;
+        }
+
+        if (!fechaEntrega.isBefore(fechaRegistro)) {
             this.fechaEntrega = fechaEntrega;
         } else {
             System.err.println("La fecha de entrega no puede ser antes de la fecha de registro.");
@@ -159,4 +164,10 @@ public abstract class Pedido implements CalcularIva{
 
     public abstract double calcularTotal();
 
+    @Override
+    public double calcularCostoTotalIva() {
+        double costoTotalIva = calcularTotal() + (calcularTotal() * IVA);
+
+        return costoTotalIva;
+    }
 }

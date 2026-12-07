@@ -10,8 +10,8 @@ public class EnvioExpress extends Pedido{
 
     public EnvioExpress(int idPedido, String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor, double tiempoTraslado, double recargoUrgencia, boolean prioridadAlta) {
         super(idPedido, nombreCliente, direccion, costoBase, pesoKg, fechaRegistro, fechaEntrega, estadoPedido, repartidor);
-        this.tiempoTraslado = tiempoTraslado;
-        this.recargoUrgencia = recargoUrgencia;
+        setTiempoTraslado(tiempoTraslado);
+        setRecargoUrgencia(recargoUrgencia);
         this.prioridadAlta = prioridadAlta;
     }
 
@@ -31,7 +31,7 @@ public class EnvioExpress extends Pedido{
 
     // SETTER
     public void setTiempoTraslado(double tiempoTraslado) {
-        if (this.tiempoTraslado > 0){
+        if (tiempoTraslado > 0){
             this.tiempoTraslado = tiempoTraslado;
         } else {
             System.err.println("Debe ingresar el tiempo de traslado.");
@@ -39,7 +39,7 @@ public class EnvioExpress extends Pedido{
     }
 
     public void setRecargoUrgencia(double recargoUrgencia) {
-        if (this.recargoUrgencia > 0){
+        if (recargoUrgencia >= 0){
             this.recargoUrgencia = recargoUrgencia;
         } else {
             System.err.println("Debe ingresar el recargo de urgencia.");
@@ -65,11 +65,12 @@ public class EnvioExpress extends Pedido{
     // METODOS
     @Override
     public double calcularTotal() {
-        return 0;
-    }
+        double costoTotal = super.costoBase;
 
-    @Override
-    public double calcularCostoTotalIva() {
-        return 0;
+        if(prioridadAlta){
+            costoTotal += recargoUrgencia;
+        }
+
+        return costoTotal;
     }
 }

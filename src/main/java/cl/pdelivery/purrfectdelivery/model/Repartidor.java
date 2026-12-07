@@ -20,7 +20,7 @@ public class Repartidor {
         return rutRepartidor;
     }
 
-    public String nombreRepartidor() {
+    public String getnombreRepartidor() {
         return nombreRepartidor;
     }
 
@@ -38,7 +38,7 @@ public class Repartidor {
         this.rutRepartidor = rutRepartidor;
     }
 
-    public void setNombreRepartidos(String nombreRepartidos) {
+    public void setNombreRepartidor(String nombreRepartidor) {
         this.nombreRepartidor = nombreRepartidor;
     }
 
