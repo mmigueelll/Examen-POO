@@ -82,7 +82,7 @@
                </children></Pane>
             <Pane layoutX="402.0" layoutY="673.0" prefHeight="116.0" prefWidth="230.0" style="-fx-border-color: gray; -fx-background-radius: 12; -fx-border-radius: 12; -fx-background-color: #EDFFFA;">
                <children>
-                  <Button fx:id="buttonVentanaRegistro" layoutX="45.0" layoutY="62.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="144.0" style="-fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 15;" text="Ir a registrar &gt;&gt;&gt;" />
+                  <Button fx:id="buttonVentanaRegistro" layoutX="45.0" layoutY="62.0" mnemonicParsing="false" onAction="#IrAregistrarPedido" prefHeight="42.0" prefWidth="144.0" style="-fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 15;" text="Ir a registrar &gt;&gt;&gt;" />
                   <Label fx:id="labelRegistrarEnvio" layoutX="52.0" layoutY="14.0" style="-fx-font-weight: bold; -fx-font-size: 15;" text="REGISTRAR ENVÍO" textFill="#2f9a9c" />
                </children></Pane>
             <TextField fx:id="textFieldBuscarID" layoutX="420.0" layoutY="110.0" prefHeight="25.0" prefWidth="583.0" promptText="Ingrese ID a buscar" />

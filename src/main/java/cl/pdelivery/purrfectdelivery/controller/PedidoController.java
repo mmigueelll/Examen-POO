@@ -3,8 +3,13 @@ package cl.pdelivery.purrfectdelivery.controller;
 import cl.pdelivery.purrfectdelivery.model.Pedido;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class PedidoController {
 
@@ -56,5 +61,20 @@ public class PedidoController {
     }
 
     public void limpiar() {
+    }
+
+    public void IrAregistrarPedido(ActionEvent actionEvent) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cl/pdelivery/purrfectdelivery/pedido-view.fxml"));
+            Parent root = fxmlLoader.load();
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setOpacity(1);
+            stage.setTitle("Ventana de Registro");
+            stage.setScene(new Scene(root, 450, 450));
+            stage.showAndWait();
+        } catch (Exception ex){
+            ex.getMessage();
+        }
     }
 }
