@@ -39,10 +39,10 @@ public class EnvioExpress extends Pedido{
     }
 
     public void setRecargoUrgencia(double recargoUrgencia) {
-        if (recargoUrgencia >= 0){
+        if (recargoUrgencia >= 5000){
             this.recargoUrgencia = recargoUrgencia;
         } else {
-            System.err.println("Debe ingresar el recargo de urgencia.");
+            System.err.println("El recargo debe ser mínimo 5000 pesos.");
         }
     }
 

@@ -49,32 +49,98 @@ public class PedidoController {
     public Label labelTitulo;
     @FXML
     public Label labelSubtitulo;
+    @FXML
+    public TextField textFieldId;
+    @FXML
+    public ComboBox<String> comboBoxTipoEnvio;
+    @FXML
+    public TextField textFieldNombreCliente;
+    @FXML
+    public TextField textFieldDireccion;
+    @FXML
+    public TextField textFieldCostoBase;
+    @FXML
+    public TextField textFieldPesoKg;
+    @FXML
+    public DatePicker datePickerFechaRegistro;
+    @FXML
+    public DatePicker datePickerFechaEntrega;
+    @FXML
+    public ComboBox<Character> comboBoxEstadoEnvio; // PUEDE MOSTRAR EL NOMBRE ENTERO PERO SIGUE SIENDO CHAR
+    @FXML
+    public Label labelTiempoTraslado;
+    @FXML
+    public TextField textFieldTiempoTraslado;
+    @FXML
+    public Label labelRecargoUrgencia;
+    @FXML
+    public CheckBox checkBoxPrioridadAlta;
+    @FXML
+    public TextField textFieldRecargoUrgencia;
+    @FXML
+    public Label labelJornadaEntrega;
+    @FXML
+    public ComboBox<Character> comboBoxJornadaEntrega;
+    @FXML
+    public CheckBox checkBoxRequiereFirma;
+    @FXML
+    public Label labelPorcentajeDescuento;
+    @FXML
+    public TextField textFieldPorcentajeDescuento;
+    @FXML
+    public Label labelCostoTotal; // se debe actualizar como si fuera acumulador y poniendole $ delante para más bonito
+    @FXML
+    public Label labelCantidadEnvios; // se debe actualizar según num envios
+    @FXML
+    public Label labelMensajeError;
 
+    @FXML
+    public void initialize(){
 
-    public void modificarPedido() {
     }
 
-    public void eliminarPedido() {
+    public void cargarTabla(){
+
     }
 
-    public void buscarPedido() {
+    public void mostrarMensaje(String mensaje){
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setContentText(mensaje);
+        alerta.show();
     }
 
-    public void limpiar() {
+    @FXML
+    protected void modificarPedido() {
+
     }
 
-    public void IrAregistrarPedido(ActionEvent actionEvent) {
+    @FXML
+    protected void eliminarPedido() {
+
+    }
+
+    @FXML
+    protected void buscarPedido() {
+
+    }
+
+    @FXML
+    protected void limpiar() {
+
+    }
+
+    @FXML
+    private void IrAregistrarPedido(ActionEvent actionEvent) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cl/pdelivery/purrfectdelivery/pedido-view.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cl/pdelivery/purrfectdelivery/registro-pedido-view.fxml"));
             Parent root = fxmlLoader.load();
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setOpacity(1);
             stage.setTitle("Ventana de Registro");
-            stage.setScene(new Scene(root, 450, 450));
+            stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception ex){
-            ex.getMessage();
+            System.err.println(ex.getMessage());
         }
     }
 }
