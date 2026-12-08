@@ -1,8 +1,16 @@
 package cl.pdelivery.purrfectdelivery.controller;
 
+import cl.pdelivery.purrfectdelivery.model.EnvioExpress;
+import cl.pdelivery.purrfectdelivery.model.EnvioProgramado;
+import cl.pdelivery.purrfectdelivery.model.Pedido;
+import cl.pdelivery.purrfectdelivery.model.Repartidor;
+import cl.pdelivery.purrfectdelivery.repository.PedidoRepository;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+
+import java.time.LocalDate;
 
 public class RegistroPedidoController {
 
@@ -55,9 +63,50 @@ public class RegistroPedidoController {
     @FXML
     public Button buttonVolver;
 
+    private ObservableList<Pedido> listaPedidos;
+
+    public void recibirDatos(ObservableList<Pedido> listaPedidos){
+        this.listaPedidos = listaPedidos;
+    }
+
     @FXML
     public void initialize(){
+        comboBoxTipoEnvio.getItems().addAll("Programado", "Express");
+        comboBoxJornadaEntrega.getItems().addAll('M', 'T', 'N');
+        comboBoxEstadoEnvio.getItems().addAll('E', 'P', 'C');
 
+        comboBoxTipoEnvio.setOnAction( e -> {
+            String tipo = comboBoxTipoEnvio.getValue();
+            if (tipo.equals("Programado")){
+                labelDatosEnvioProgramado.setDisable(false);
+                labelJornadaEntrega.setDisable(false);
+                comboBoxJornadaEntrega.setDisable(false);
+                checkBoxRequiereFirma.setDisable(false);
+                labelPorcentajeDescuento.setDisable(false);
+                textFieldPorcentajeDescuento.setDisable(false);
+
+                labelDatosEnvioExpress.setDisable(true);
+                labelTiempoTraslado.setDisable(true);
+                textFieldTiempoTraslado.setDisable(true);
+                checkBoxPrioridadAlta.setDisable(true);
+                labelRecargoUrgencia.setDisable(true);
+                textFieldRecargoUrgencia.setDisable(true);
+            } else {
+                labelDatosEnvioExpress.setDisable(false);
+                labelTiempoTraslado.setDisable(false);
+                textFieldTiempoTraslado.setDisable(false);
+                checkBoxPrioridadAlta.setDisable(false);
+                labelRecargoUrgencia.setDisable(false);
+                textFieldRecargoUrgencia.setDisable(false);
+
+                labelDatosEnvioProgramado.setDisable(true);
+                labelJornadaEntrega.setDisable(true);
+                comboBoxJornadaEntrega.setDisable(true);
+                checkBoxRequiereFirma.setDisable(true);
+                labelPorcentajeDescuento.setDisable(true);
+                textFieldPorcentajeDescuento.setDisable(true);
+            }
+        });
     }
 
     public void mostrarMensaje(String mensaje){
@@ -68,12 +117,122 @@ public class RegistroPedidoController {
 
     @FXML
     protected void registrarPedido(){
+        try {
+            if (comboBoxTipoEnvio.getValue() == null) {
+                labelMensajeError.setText("DEBE INGRESAR EL TIPO DE ENVÍO.");
+                return;
+            }
+            if (comboBoxEstadoEnvio.getValue() == null) {
+                labelMensajeError.setText("DEBE INGRESAR EL ESTADO DEL ENVÍO.");
+                return;
+            }
+            if (textFieldNombreCliente.getText() == null || textFieldDireccion.getText() == null) {
+                labelMensajeError.setText("DEBE INGRESAR LOS DATOS DEL CLIENTE.");
+                return;
+            }
+            if (textFieldCostoBase.getText() == null || textFieldPesoKg.getText() == null || datePickerFechaRegistro.getValue() == null || datePickerFechaEntrega.getValue() == null) {
+                labelMensajeError.setText("DEBE INGRESAR LOS DATOS DEL ENVÍO.");
+                return;
+            }
 
+            Repartidor repartidorAsignado;
+            Pedido p;
+
+            String nombre = textFieldNombreCliente.getText();
+            String direccion = textFieldDireccion.getText();
+            double costoBase = Double.parseDouble(textFieldCostoBase.getText());
+            double pesoKg = Double.parseDouble(textFieldPesoKg.getText());
+            LocalDate fechaRegistro = datePickerFechaRegistro.getValue();
+            LocalDate fechaEntrega = datePickerFechaEntrega.getValue();
+            char estadoPedido = comboBoxEstadoEnvio.getValue();
+
+            String tipo = comboBoxTipoEnvio.getValue();
+            if (tipo.equals("Programado")) {
+                if (comboBoxJornadaEntrega == null){
+                    labelMensajeError.setText("DEBE INGRESAR LA JORNADA DE ENTREGA.");
+                    return;
+                }
+
+                char jornadaEntrega = comboBoxJornadaEntrega.getValue();
+                boolean requiereFirma = checkBoxRequiereFirma.isSelected();
+                double porcDescuento = Double.parseDouble(textFieldPorcentajeDescuento.getText());
+
+                /*p = new EnvioProgramado(
+                        nombre,
+                        direccion,
+                        costoBase,
+                        pesoKg,
+                        fechaRegistro,
+                        fechaEntrega,
+                        estadoPedido,
+                        repartidorAsignado,
+                        jornadaEntrega,
+                        requiereFirma,
+                        porcDescuento
+                );*/
+            } else {
+                double tiempoTraslado = Double.parseDouble(textFieldTiempoTraslado.getText());
+                double recargoUrgencia = Double.parseDouble(textFieldRecargoUrgencia.getText());
+                boolean prioridadAlta = checkBoxPrioridadAlta.isSelected();
+
+                /*p = new EnvioExpress(
+                        nombre,
+                        direccion,
+                        costoBase,
+                        pesoKg,
+                        fechaRegistro,
+                        fechaEntrega,
+                        estadoPedido,
+                        repartidorAsignado,
+                        tiempoTraslado,
+                        recargoUrgencia,
+                        prioridadAlta
+                ); */
+            }
+            //PedidoRepository.guardarPedido(p);
+            //listaPedidos.add(p);
+
+            Stage stage = (Stage) labelMensajeError.getScene().getWindow();
+            stage.close();
+        }catch (NumberFormatException ex) {
+            labelMensajeError.setText("INGRESE VALORES NUMÉRICOS VÁLIDOS.");
+        } catch (Exception ex) {
+            labelMensajeError.setText( ex.getMessage() );
+        }
     }
 
     @FXML
     protected void limpiar(){
+        comboBoxTipoEnvio.setValue(null);
+        textFieldNombreCliente.setText("");
+        textFieldDireccion.setText("");
+        textFieldCostoBase.setText("");
+        textFieldPesoKg.setText("");
+        datePickerFechaRegistro.setValue(null);
+        datePickerFechaEntrega.setValue(null);
+        comboBoxEstadoEnvio.setValue(null);
 
+        textFieldTiempoTraslado.setText("");
+        checkBoxPrioridadAlta.setSelected(false);
+        textFieldRecargoUrgencia.setText("");
+
+        comboBoxJornadaEntrega.setValue(null);
+        checkBoxRequiereFirma.setSelected(false);
+        textFieldPorcentajeDescuento.setText("");
+
+        labelDatosEnvioProgramado.setDisable(true);
+        labelJornadaEntrega.setDisable(true);
+        comboBoxJornadaEntrega.setDisable(true);
+        checkBoxRequiereFirma.setDisable(true);
+        labelPorcentajeDescuento.setDisable(true);
+        textFieldPorcentajeDescuento.setDisable(true);
+
+        labelDatosEnvioExpress.setDisable(true);
+        labelTiempoTraslado.setDisable(true);
+        textFieldTiempoTraslado.setDisable(true);
+        checkBoxPrioridadAlta.setDisable(true);
+        labelRecargoUrgencia.setDisable(true);
+        textFieldRecargoUrgencia.setDisable(true);
     }
 
     @FXML

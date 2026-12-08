@@ -1,6 +1,7 @@
 package cl.pdelivery.purrfectdelivery.controller;
 
 import cl.pdelivery.purrfectdelivery.model.Pedido;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -94,6 +95,9 @@ public class PedidoController {
     @FXML
     public Label labelMensajeError;
 
+
+    private ObservableList<Pedido> listaPedidos;
+
     @FXML
     public void initialize(){
 
@@ -130,10 +134,14 @@ public class PedidoController {
     }
 
     @FXML
-    private void IrAregistrarPedido(ActionEvent actionEvent) {
+    public void IrAregistrarPedido() {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cl/pdelivery/purrfectdelivery/registro-pedido-view.fxml"));
             Parent root = fxmlLoader.load();
+
+            RegistroPedidoController registroController = fxmlLoader.getController();
+            registroController.recibirDatos(listaPedidos);
+
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle("Ventana de Registro");
