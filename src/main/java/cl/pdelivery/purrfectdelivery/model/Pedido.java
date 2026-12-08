@@ -2,7 +2,7 @@ package cl.pdelivery.purrfectdelivery.model;
 
 import java.time.LocalDate;
 
-public abstract class Pedido implements CalcularIva{
+public abstract class Pedido implements CalcularIva {
 
     protected int idPedido;
     protected String nombreCliente;
@@ -70,7 +70,7 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setNombreCliente(String nombreCliente) {
-        if (nombreCliente != null && !nombreCliente.isEmpty()){
+        if (nombreCliente != null && !nombreCliente.isEmpty()) {
             this.nombreCliente = nombreCliente;
         } else {
             System.err.println("Debe ingresar el nombre del cliente.");
@@ -78,7 +78,7 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setDireccion(String direccion) {
-        if (direccion != null && !direccion.isEmpty()){
+        if (direccion != null && !direccion.isEmpty()) {
             this.direccion = direccion;
         } else {
             System.err.println("Debe ingresar la dirección.");
@@ -86,7 +86,7 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setCostoBase(double costoBase) {
-        if (costoBase > 0){
+        if (costoBase > 0) {
             this.costoBase = costoBase;
         } else {
             System.err.println("Debe ingresar el costo base.");
@@ -94,7 +94,7 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setPesoKg(double pesoKg) {
-        if (pesoKg > 0){
+        if (pesoKg > 0) {
             this.pesoKg = pesoKg;
         } else {
             System.err.println("Debe ingresar el peso.");
@@ -102,12 +102,12 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setFechaRegistro(LocalDate fechaRegistro) {
-        if (fechaRegistro == null){
+        if (fechaRegistro == null) {
             System.err.println("Debe ingresar la fecha de registro");
             return;
         }
 
-        if (!fechaRegistro.isAfter(LocalDate.now())){
+        if (!fechaRegistro.isAfter(LocalDate.now())) {
             this.fechaRegistro = fechaRegistro;
         } else {
             System.err.println("La fecha de registro no puede ser posterior a la fecha actual.");
@@ -115,12 +115,12 @@ public abstract class Pedido implements CalcularIva{
     }
 
     public void setFechaEntrega(LocalDate fechaEntrega) {
-        if (this.fechaRegistro == null){
+        if (this.fechaRegistro == null) {
             System.err.println("Debe ingresar una fecha de registro primero.");
             return;
         }
 
-        if (fechaEntrega == null){
+        if (fechaEntrega == null) {
             System.err.println("Debe ingresar la fecha de entrega.");
             return;
         }
@@ -134,8 +134,7 @@ public abstract class Pedido implements CalcularIva{
 
     public void setEstadoPedido(char estadoPedido) {
         if (estadoPedido == 'E' || estadoPedido == 'P' || estadoPedido == 'C' ||
-            estadoPedido == 'e' || estadoPedido == 'p' || estadoPedido == 'c')
-        {
+                estadoPedido == 'e' || estadoPedido == 'p' || estadoPedido == 'c') {
             this.estadoPedido = estadoPedido;
         } else {
             System.err.println("El Estado del pedido debe estar entre 'E', 'P' o 'C'.");
@@ -164,10 +163,20 @@ public abstract class Pedido implements CalcularIva{
 
     public abstract double calcularTotal();
 
+    public abstract String getTipo();
+
     @Override
     public double calcularCostoTotalIva() {
         double costoTotalIva = calcularTotal() + (calcularTotal() * IVA);
 
         return costoTotalIva;
+    }
+
+    public double getCostoTotal() {
+        return calcularCostoTotalIva();
+    }
+
+    public String getRutRepartidor() {
+        return this.repartidor.getRutRepartidor();
     }
 }

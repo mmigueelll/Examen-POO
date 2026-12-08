@@ -1,6 +1,8 @@
 package cl.pdelivery.purrfectdelivery.controller;
 
 import cl.pdelivery.purrfectdelivery.model.Pedido;
+import cl.pdelivery.purrfectdelivery.repository.PedidoRepository;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -8,6 +10,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -97,15 +100,77 @@ public class PedidoController {
     @FXML
     public ComboBox<String> comboBoxRepartidorAsignado;
 
-
-    private ObservableList<Pedido> listaPedidos;
+    PedidoRepository pr = new PedidoRepository();
 
     @FXML
     public void initialize(){
+        cargarTabla();
+        comboBoxJornadaEntrega.getItems().addAll('M', 'T', 'N');
+
+        comboBoxEstadoEnvio.getItems().addAll('P', 'E', 'C');
+
+
+        comboBoxTipoEnvio.getItems().addAll("Express","Programado");
+        comboBoxTipoEnvio.setOnAction(event -> {
+            String seleccion = comboBoxTipoEnvio.getValue();
+            limpiarTipos();
+            if("Express".equals(seleccion)){
+                labelTiempoTraslado.setDisable(false);
+                labelRecargoUrgencia.setDisable(false);
+                textFieldTiempoTraslado.setDisable(false);
+                textFieldRecargoUrgencia.setDisable(false);
+                checkBoxPrioridadAlta.setDisable(false);
+
+            }else{
+
+                labelJornadaEntrega.setDisable(false);
+                labelPorcentajeDescuento.setDisable(false);
+                comboBoxJornadaEntrega.setDisable(false);
+                textFieldPorcentajeDescuento.setDisable(false);
+                textFieldPorcentajeDescuento.clear();
+                checkBoxRequiereFirma.setDisable(false);
+
+            }
+        });
 
     }
 
     public void cargarTabla(){
+        try {
+
+        tableColumnID.setCellValueFactory(new PropertyValueFactory<>("idPedido"));
+        tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        tableColumnNombreCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCliente"));
+        tableColumnRutRepartidor.setCellValueFactory(new PropertyValueFactory<>("rutRepartidor"));
+        tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estadoPedido"));
+        tableColumnCostoTotal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
+
+        ObservableList<Pedido> data = FXCollections.observableArrayList(pr.mostrarPedidos());
+        tableViewEnvio.setItems(data);
+
+        }catch (Exception ex){
+            System.err.println(ex.getMessage());
+        }
+    }
+
+    public void limpiarTipos(){
+        labelTiempoTraslado.setDisable(true);
+        labelRecargoUrgencia.setDisable(true);
+        textFieldTiempoTraslado.setDisable(true);
+        textFieldTiempoTraslado.clear();
+        textFieldRecargoUrgencia.setDisable(true);
+        textFieldRecargoUrgencia.clear();
+        checkBoxPrioridadAlta.setDisable(true);
+        checkBoxPrioridadAlta.setSelected(false);
+
+        labelJornadaEntrega.setDisable(true);
+        labelPorcentajeDescuento.setDisable(true);
+        comboBoxJornadaEntrega.setDisable(true);
+        comboBoxJornadaEntrega.setValue(null);
+        textFieldPorcentajeDescuento.setDisable(true);
+        textFieldPorcentajeDescuento.clear();
+        checkBoxRequiereFirma.setDisable(true);
+        checkBoxRequiereFirma.setSelected(false);
 
     }
 
@@ -128,10 +193,26 @@ public class PedidoController {
     @FXML
     protected void buscarPedido() {
 
+        buttonModificar.setDisable(false);
+        buttonEliminar.setDisable(false);
+
     }
 
     @FXML
     protected void limpiar() {
+        textFieldId.clear();
+        comboBoxTipoEnvio.setValue(null);
+        comboBoxRepartidorAsignado.setValue(null);
+        textFieldNombreCliente.clear();
+        textFieldDireccion.clear();
+        textFieldCostoBase.clear();
+        textFieldPesoKg.clear();
+        datePickerFechaRegistro.setValue(null);
+        datePickerFechaEntrega.setValue(null);
+        comboBoxEstadoEnvio.setValue(null);
+        buttonModificar.setDisable(true);
+        buttonEliminar.setDisable(true);
+        limpiarTipos();
 
     }
 
@@ -142,6 +223,7 @@ public class PedidoController {
             Parent root = fxmlLoader.load();
 
             RegistroPedidoController registroController = fxmlLoader.getController();
+            ObservableList<Pedido> listaPedidos = FXCollections.observableList(pr.mostrarPedidos());
             registroController.recibirDatos(listaPedidos);
 
             Stage stage = new Stage();

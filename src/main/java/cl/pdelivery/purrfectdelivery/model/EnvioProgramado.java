@@ -68,4 +68,9 @@ public class EnvioProgramado extends Pedido{
 
         return costoTotal;
     }
+
+    @Override
+    public String getTipo() {
+        return "Programado";
+    }
 }

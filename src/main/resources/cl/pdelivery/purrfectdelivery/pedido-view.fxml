@@ -48,8 +48,8 @@
                   <Button fx:id="buttonLimpiar" layoutX="218.0" layoutY="9.0" mnemonicParsing="false" onAction="#limpiar" prefHeight="27.0" prefWidth="138.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="LIMPIAR FORMULARIO" />
                   <Button fx:id="buttonModificar" disable="true" layoutX="14.0" layoutY="671.0" mnemonicParsing="false" onAction="#modificarPedido" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="MODIFICAR" />
                   <Button fx:id="buttonEliminar" disable="true" layoutX="277.0" layoutY="671.0" mnemonicParsing="false" onAction="#eliminarPedido" prefHeight="25.0" prefWidth="79.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="ELIMINAR" />
-                  <Label fx:id="labelIdEnvio" layoutX="9.0" layoutY="14.0" style="-fx-font-weight: bold;" text="ID envío" />
-                  <TextField fx:id="textFieldId" editable="false" layoutX="62.0" layoutY="10.0" prefHeight="25.0" prefWidth="98.0" />
+                  <Label fx:id="labelIdEnvio" layoutX="9.0" layoutY="14.0" style="-fx-font-weight: bold;" text="ID envío buscado" />
+                  <TextField fx:id="textFieldId" editable="false" layoutX="111.0" layoutY="10.0" prefHeight="25.0" prefWidth="80.0" />
                   <Label fx:id="labelTipoEnvio" layoutX="10.0" layoutY="53.0" text="Tipo de envío" />
                   <ComboBox fx:id="comboBoxTipoEnvio" layoutX="10.0" layoutY="71.0" prefHeight="25.0" prefWidth="150.0" />
                   <Label fx:id="labelNombreCliente" layoutX="10.0" layoutY="108.0" text="Nombre Cliente" />

@@ -61,7 +61,6 @@ public class EnvioExpress extends Pedido{
                 '}';
     }
 
-
     // METODOS
     @Override
     public double calcularTotal() {
@@ -72,5 +71,10 @@ public class EnvioExpress extends Pedido{
         }
 
         return costoTotal;
+    }
+
+    @Override
+    public String getTipo() {
+        return "Express";
     }
 }
