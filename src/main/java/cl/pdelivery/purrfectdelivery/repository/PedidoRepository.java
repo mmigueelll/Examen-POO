@@ -5,6 +5,7 @@ import cl.pdelivery.purrfectdelivery.model.EnvioProgramado;
 import cl.pdelivery.purrfectdelivery.model.Pedido;
 import cl.pdelivery.purrfectdelivery.model.Repartidor;
 import cl.pdelivery.purrfectdelivery.utils.Conexion;
+import javafx.collections.ObservableList;
 
 import java.sql.*;
 import java.time.LocalDate;
@@ -237,5 +238,59 @@ public class PedidoRepository {
             coneLocal.close();
         }
         return r;
+    }
+
+    public ArrayList<Repartidor> obtenerRepartidores() throws SQLException{
+        ArrayList<Repartidor> repartidores = new ArrayList<>();
+
+        try {
+            coneLocal = new Conexion().getCone();
+            String sql = "SELECT * FROM repartidor";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while ( rs.next() ){
+                String rut_repartidor = rs.getString(1);
+                String nombre_repartidor = rs.getString(2);
+                int telefono = rs.getInt(3);
+                String patente = rs.getString(4);
+
+                Repartidor r = new Repartidor(
+                        rut_repartidor,
+                        nombre_repartidor,
+                        telefono,
+                        patente
+                );
+                repartidores.add(r);
+            }
+
+        } catch (Exception ex) {
+            System.err.println( ex.getMessage() );
+        } finally {
+            coneLocal.close();
+        }
+        return repartidores;
+    }
+
+    public ArrayList<String> obtenerRutRepartidores() throws SQLException{
+        ArrayList<String> listaRuts = new ArrayList<>();
+
+        try {
+            coneLocal = new Conexion().getCone();
+            String sql = "SELECT rut_repartidor FROM repartidor";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while ( rs.next() ){
+                String rut = rs.getString("rut_repartidor");
+
+                listaRuts.add(rut);
+            }
+        } catch ( Exception ex ){
+            System.err.println( ex.getMessage() );
+        } finally {
+            coneLocal.close();
+        }
+        return listaRuts;
     }
 }

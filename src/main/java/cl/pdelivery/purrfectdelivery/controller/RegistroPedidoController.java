@@ -10,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class RegistroPedidoController {
@@ -72,13 +73,17 @@ public class RegistroPedidoController {
     }
 
     @FXML
-    public void initialize(){
+    public void initialize() throws SQLException {
         comboBoxTipoEnvio.getItems().addAll("Programado", "Express");
         comboBoxJornadaEntrega.getItems().addAll('M', 'T', 'N');
         comboBoxEstadoEnvio.getItems().addAll('E', 'P', 'C');
+        comboBoxRepartidor.getItems().addAll(new PedidoRepository().obtenerRutRepartidores());
 
         comboBoxTipoEnvio.setOnAction( e -> {
             String tipo = comboBoxTipoEnvio.getValue();
+            if (tipo == null){
+                return;
+            }
             if (tipo.equals("Programado")){
                 labelDatosEnvioProgramado.setDisable(false);
                 labelJornadaEntrega.setDisable(false);
@@ -136,6 +141,10 @@ public class RegistroPedidoController {
                 labelMensajeError.setText("DEBE INGRESAR LOS DATOS DEL ENVÍO.");
                 return;
             }
+            if (comboBoxRepartidor.getValue() == null){
+                labelMensajeError.setText("DEBE INGRESAR EL RUT DEL REPARTIDOR.");
+                return;
+            }
 
             Repartidor repartidorAsignado;
             Pedido p;
@@ -148,6 +157,16 @@ public class RegistroPedidoController {
             LocalDate fechaEntrega = datePickerFechaEntrega.getValue();
             char estadoPedido = comboBoxEstadoEnvio.getValue();
 
+            String rutRepartidor = comboBoxRepartidor.getValue();
+
+            PedidoRepository r = new PedidoRepository();
+            repartidorAsignado = r.buscarRepartidor(rutRepartidor);
+
+            if (repartidorAsignado == null){
+                labelMensajeError.setText("REPARTIDOR NO EXISTENTE.");
+                return;
+            }
+
             String tipo = comboBoxTipoEnvio.getValue();
             if (tipo.equals("Programado")) {
                 if (comboBoxJornadaEntrega == null){
@@ -159,7 +178,8 @@ public class RegistroPedidoController {
                 boolean requiereFirma = checkBoxRequiereFirma.isSelected();
                 double porcDescuento = Double.parseDouble(textFieldPorcentajeDescuento.getText());
 
-                /*p = new EnvioProgramado(
+                p = new EnvioProgramado(
+                        0,
                         nombre,
                         direccion,
                         costoBase,
@@ -171,13 +191,14 @@ public class RegistroPedidoController {
                         jornadaEntrega,
                         requiereFirma,
                         porcDescuento
-                );*/
+                );
             } else {
                 double tiempoTraslado = Double.parseDouble(textFieldTiempoTraslado.getText());
                 double recargoUrgencia = Double.parseDouble(textFieldRecargoUrgencia.getText());
                 boolean prioridadAlta = checkBoxPrioridadAlta.isSelected();
 
-                /*p = new EnvioExpress(
+                p = new EnvioExpress(
+                        0,
                         nombre,
                         direccion,
                         costoBase,
@@ -189,10 +210,16 @@ public class RegistroPedidoController {
                         tiempoTraslado,
                         recargoUrgencia,
                         prioridadAlta
-                ); */
+                );
             }
-            //PedidoRepository.guardarPedido(p);
-            //listaPedidos.add(p);
+
+            boolean res = new PedidoRepository().registrarPedido(p);
+            if (res){
+                listaPedidos.add(p);
+                mostrarMensaje("PEDIDO REGISTRADO");
+            } else {
+                labelMensajeError.setText("PEDIDO NO REGISTRADO");
+            }
 
             Stage stage = (Stage) labelMensajeError.getScene().getWindow();
             stage.close();
@@ -206,6 +233,7 @@ public class RegistroPedidoController {
     @FXML
     protected void limpiar(){
         comboBoxTipoEnvio.setValue(null);
+        comboBoxRepartidor.setValue(null);
         textFieldNombreCliente.setText("");
         textFieldDireccion.setText("");
         textFieldCostoBase.setText("");
