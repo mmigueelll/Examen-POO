@@ -62,6 +62,8 @@ public class RegistroPedidoController {
     public Button buttonLimpiar;
     @FXML
     public Button buttonVolver;
+    @FXML
+    public ComboBox<String> comboBoxRepartidor;
 
     private ObservableList<Pedido> listaPedidos;
 

@@ -35,22 +35,22 @@
                 <Pane layoutX="13.0" layoutY="75.0" prefHeight="711.0" prefWidth="850.0" style="-fx-border-color: gray; -fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #EDFFFA;">
                     <children>
                         <Button fx:id="buttonLimpiar" layoutX="698.0" layoutY="9.0" mnemonicParsing="false" onAction="#limpiar" prefHeight="27.0" prefWidth="138.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="LIMPIAR FORMULARIO" />
-                        <Label fx:id="labelTipoEnvio" layoutX="35.0" layoutY="81.0" style="-fx-font-size: 16;" text="Tipo Envío" />
-                        <ComboBox fx:id="comboBoxTipoEnvio" layoutX="160.0" layoutY="79.0" prefHeight="25.0" prefWidth="150.0" />
-                        <Label fx:id="labelNombreCliente" layoutX="35.0" layoutY="144.0" style="-fx-font-size: 16;" text="Nombre Cliente" />
-                        <TextField fx:id="textFieldNombreCliente" layoutX="160.0" layoutY="144.0" prefHeight="25.0" prefWidth="236.0" promptText="Ej: Mateo Gonzáles Silva" />
-                        <TextField fx:id="textFieldDireccion" layoutX="160.0" layoutY="211.0" prefHeight="25.0" prefWidth="236.0" promptText="Ej: Av. Concha y Toro 1340" />
-                        <Label fx:id="labelDireccion" layoutX="34.0" layoutY="211.0" style="-fx-font-size: 16;" text="Dirección" />
-                        <Label fx:id="labelCostoBase" layoutX="33.0" layoutY="276.0" style="-fx-font-size: 16;" text="Costo Base" />
-                        <TextField fx:id="textFieldCostoBase" layoutX="160.0" layoutY="276.0" prefHeight="25.0" prefWidth="150.0" promptText="EJ: 40000" />
-                        <Label fx:id="labelPesoKg" layoutX="35.0" layoutY="343.0" style="-fx-font-size: 16;" text="Peso (kg)" />
-                        <TextField fx:id="textFieldPesoKg" layoutX="160.0" layoutY="343.0" prefHeight="25.0" prefWidth="150.0" promptText="Ej: 64.5" />
-                        <Label fx:id="labelFechaRegistro" layoutX="33.0" layoutY="411.0" style="-fx-font-size: 16;" text="Fecha Registro" />
-                        <DatePicker fx:id="datePickerFechaRegistro" editable="false" layoutX="160.0" layoutY="411.0" promptText="Seleccione fecha..." />
-                        <Label fx:id="labelFechaEntrega" layoutX="33.0" layoutY="481.0" style="-fx-font-size: 16;" text="Fecha Entrega" />
-                        <DatePicker fx:id="datePickerFechaEntrega" editable="false" layoutX="160.0" layoutY="481.0" promptText="Seleccione fecha..." />
-                        <Label fx:id="labelEstadoEnvio" layoutX="33.0" layoutY="554.0" style="-fx-font-size: 16;" text="Estado Envío" />
-                        <ComboBox fx:id="comboBoxEstadoEnvio" layoutX="160.0" layoutY="554.0" prefHeight="25.0" prefWidth="150.0" />
+                        <Label fx:id="labelTipoEnvio" layoutX="35.0" layoutY="58.0" style="-fx-font-size: 16;" text="Tipo Envío" />
+                        <ComboBox fx:id="comboBoxTipoEnvio" layoutX="160.0" layoutY="59.0" prefHeight="25.0" prefWidth="150.0" />
+                        <Label fx:id="labelNombreCliente" layoutX="35.0" layoutY="166.0" style="-fx-font-size: 16;" text="Nombre Cliente" />
+                        <TextField fx:id="textFieldNombreCliente" layoutX="160.0" layoutY="167.0" prefHeight="25.0" prefWidth="236.0" promptText="Ej: Mateo Gonzáles Silva" />
+                        <TextField fx:id="textFieldDireccion" layoutX="160.0" layoutY="233.0" prefHeight="25.0" prefWidth="236.0" promptText="Ej: Av. Concha y Toro 1340" />
+                        <Label fx:id="labelDireccion" layoutX="34.0" layoutY="231.0" style="-fx-font-size: 16;" text="Dirección" />
+                        <Label fx:id="labelCostoBase" layoutX="33.0" layoutY="295.0" style="-fx-font-size: 16;" text="Costo Base" />
+                        <TextField fx:id="textFieldCostoBase" layoutX="160.0" layoutY="295.0" prefHeight="25.0" prefWidth="150.0" promptText="EJ: 40000" />
+                        <Label fx:id="labelPesoKg" layoutX="35.0" layoutY="361.0" style="-fx-font-size: 16;" text="Peso (kg)" />
+                        <TextField fx:id="textFieldPesoKg" layoutX="160.0" layoutY="362.0" prefHeight="25.0" prefWidth="150.0" promptText="Ej: 64.5" />
+                        <Label fx:id="labelFechaRegistro" layoutX="33.0" layoutY="430.0" style="-fx-font-size: 16;" text="Fecha Registro" />
+                        <DatePicker fx:id="datePickerFechaRegistro" editable="false" layoutX="160.0" layoutY="432.0" promptText="Seleccione fecha..." />
+                        <Label fx:id="labelFechaEntrega" layoutX="33.0" layoutY="500.0" style="-fx-font-size: 16;" text="Fecha Entrega" />
+                        <DatePicker fx:id="datePickerFechaEntrega" editable="false" layoutX="160.0" layoutY="502.0" promptText="Seleccione fecha..." />
+                        <Label fx:id="labelEstadoEnvio" layoutX="33.0" layoutY="571.0" style="-fx-font-size: 16;" text="Estado Envío" />
+                        <ComboBox fx:id="comboBoxEstadoEnvio" layoutX="160.0" layoutY="571.0" prefHeight="25.0" prefWidth="150.0" />
                         <Label fx:id="labelTiempoTraslado" disable="true" layoutX="470.0" layoutY="106.0" style="-fx-font-size: 14;" text="Tiempo traslado (minutos)" />
                         <TextField fx:id="textFieldTiempoTraslado" disable="true" layoutX="643.0" layoutY="104.0" promptText="EJ: 120" />
                         <Label fx:id="labelRecargoUrgencia" disable="true" layoutX="470.0" layoutY="253.0" style="-fx-font-size: 14;" text="Recargo por urgencia" />
@@ -64,12 +64,14 @@
                         <Line endX="665.0" layoutX="185.0" layoutY="43.0" opacity="0.2" startX="-185.0" />
                         <Line endX="665.0" layoutX="185.0" layoutY="635.0" opacity="0.2" startX="-185.0" />
                       <Label fx:id="labelSubtitulo" layoutX="10.0" layoutY="8.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Formulario de registro de Envíos" textFill="#2f9a9c" />
-                  <Button fx:id="buttonRegistrar" layoutX="150.0" layoutY="655.0" mnemonicParsing="false" onAction="#registrarPedido" prefHeight="35.0" prefWidth="100.0" text="REGISTRAR" />
-                  <Button fx:id="buttonVolver" layoutX="590.0" layoutY="655.0" mnemonicParsing="false" onAction="#salirRegistro" prefHeight="35.0" prefWidth="100.0" text="VOLVER" />
+                  <Button fx:id="buttonRegistrar" layoutX="150.0" layoutY="655.0" mnemonicParsing="false" onAction="#registrarPedido" prefHeight="35.0" prefWidth="100.0" style="-fx-font-size: 15;" text="REGISTRAR" />
+                  <Button fx:id="buttonVolver" layoutX="590.0" layoutY="655.0" mnemonicParsing="false" onAction="#salirRegistro" prefHeight="35.0" prefWidth="100.0" style="-fx-font-size: 15;" text="&lt;&lt;&lt; Volver" />
                   <Label fx:id="labelDatosEnvioExpress" disable="true" layoutX="440.0" layoutY="56.0" style="-fx-font-size: 16;" text="Datos envío tipo Express" />
                   <Label fx:id="labelDatosEnvioProgramado" disable="true" layoutX="440.0" layoutY="354.0" style="-fx-font-size: 16;" text="Datos envío tipo Programado" />
                   <Line endY="-15.5" layoutX="425.0" layoutY="59.0" opacity="0.2" startY="576.0" />
                   <Line endX="323.0" layoutX="527.0" layoutY="339.0" opacity="0.2" startX="-100.0" />
+                  <Label fx:id="labelRepartidor" layoutX="35.0" layoutY="108.0" style="-fx-font-size: 16;" text="Repartidor" />
+                  <ComboBox fx:id="comboBoxRepartidor" layoutX="160.0" layoutY="108.0" prefWidth="150.0" />
                     </children></Pane>
             <Label fx:id="labelMensajeError" layoutX="13.0" layoutY="796.0" prefHeight="17.0" prefWidth="850.0" text="* MENSAJES DE ERROR *" textFill="RED" />
             </children>

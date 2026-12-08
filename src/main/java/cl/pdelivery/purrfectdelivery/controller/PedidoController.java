@@ -94,6 +94,8 @@ public class PedidoController {
     public Label labelCantidadEnvios; // se debe actualizar según num envios
     @FXML
     public Label labelMensajeError;
+    @FXML
+    public ComboBox<String> comboBoxRepartidorAsignado;
 
 
     private ObservableList<Pedido> listaPedidos;

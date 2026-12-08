@@ -79,6 +79,8 @@
                   <TextField fx:id="textFieldPorcentajeDescuento" disable="true" layoutX="210.0" layoutY="612.0" promptText="EJ: 15" />
                   <Line endX="185.0" layoutX="185.0" layoutY="43.0" opacity="0.2" startX="-185.0" />
                   <Line endX="185.0" layoutX="185.0" layoutY="657.0" opacity="0.2" startX="-185.0" />
+                  <Label fx:id="labelRepartidorAsignado" layoutX="190.0" layoutY="53.0" text="Repartidor asignado" />
+                  <ComboBox fx:id="comboBoxRepartidorAsignado" layoutX="190.0" layoutY="71.0" prefWidth="150.0" />
                </children></Pane>
             <Pane layoutX="401.0" layoutY="660.0" prefHeight="116.0" prefWidth="230.0" style="-fx-border-color: gray; -fx-background-radius: 12; -fx-border-radius: 12; -fx-background-color: #EDFFFA;">
                <children>
