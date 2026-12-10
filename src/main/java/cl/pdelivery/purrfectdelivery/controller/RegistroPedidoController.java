@@ -162,7 +162,7 @@ public class RegistroPedidoController {
 
             String tipo = comboBoxTipoEnvio.getValue();
             if (tipo.equals("Programado")) {
-                if (comboBoxJornadaEntrega == null){
+                if (comboBoxJornadaEntrega.getValue() == null){
                     labelMensajeError.setText("DEBE INGRESAR LA JORNADA DE ENTREGA.");
                     return;
                 }

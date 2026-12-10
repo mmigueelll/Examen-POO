@@ -107,6 +107,15 @@ public class PedidoController {
     public ComboBox<String> comboBoxRepartidorAsignado;
 
     PedidoRepository pr = new PedidoRepository();
+    private ObservableList<Pedido> listaPedidos;
+
+    {
+        try {
+            listaPedidos = FXCollections.observableArrayList(new PedidoRepository().mostrarPedidos());
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     @FXML
     public void initialize() throws SQLException {
@@ -151,16 +160,14 @@ public class PedidoController {
         tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         tableColumnCostoTotal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
 
-        ObservableList<Pedido> data = FXCollections.observableArrayList(pr.mostrarPedidos());
-        tableViewEnvio.setItems(data);
-
+        tableViewEnvio.setItems(listaPedidos);
 
         for(Pedido p : tableViewEnvio.getItems()){
             costo += p.getCostoTotal();
         }
 
         labelCostoTotal.setText("$"+costo);
-        labelCantidadEnvios.setText(data.size()+"");
+        labelCantidadEnvios.setText(listaPedidos.size()+"");
 
         }catch (Exception ex){
             labelMensajeError.setText(ex.getMessage());
@@ -389,8 +396,7 @@ public class PedidoController {
             Parent root = fxmlLoader.load();
 
             RegistroPedidoController registroController = fxmlLoader.getController();
-            ObservableList<Pedido> listaPedidos = FXCollections.observableList(pr.mostrarPedidos());
-            registroController.recibirDatos(listaPedidos);
+            registroController.recibirDatos(tableViewEnvio.getItems());
 
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
