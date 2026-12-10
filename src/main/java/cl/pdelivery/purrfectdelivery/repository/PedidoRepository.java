@@ -7,6 +7,7 @@ import cl.pdelivery.purrfectdelivery.model.Repartidor;
 import cl.pdelivery.purrfectdelivery.utils.Conexion;
 import javafx.collections.ObservableList;
 
+import java.lang.reflect.Type;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -202,12 +203,20 @@ public class PedidoRepository {
                 ps.setDouble(10, e.getTiempoTraslado());
                 ps.setDouble(11, e.getRecargoUrgencia());
                 ps.setBoolean(12, e.isPrioridadAlta());
+
+                ps.setNull(13, Types.VARCHAR);
+                ps.setNull(14, Types.BOOLEAN);
+                ps.setNull(15, Types.DOUBLE);
             } else if (p instanceof EnvioProgramado ep) {
                 ps.setString(1, "Programado");
 
-                ps.setNull(13, Types.DOUBLE);
-                ps.setNull(14, Types.DOUBLE);
-                ps.setNull(15, Types.BOOLEAN);
+                ps.setNull(10, Types.DOUBLE);
+                ps.setNull(11, Types.DOUBLE);
+                ps.setNull(12, Types.BOOLEAN);
+
+                ps.setString(13, String.valueOf(ep.getJornadaEntrega()));
+                ps.setBoolean(14, ep.isRequiereFirma());
+                ps.setDouble(15, ep.getPorcentajeDescuento());
             }
 
             ps.setInt(16, p.getIdPedido());

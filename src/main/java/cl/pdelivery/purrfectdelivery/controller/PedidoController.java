@@ -214,6 +214,7 @@ public class PedidoController {
             Repartidor repartidorAsignado;
             Pedido p;
 
+            int id = Integer.parseInt(textFieldBuscarID.getText());
             String nombre = textFieldNombreCliente.getText();
             String direccion = textFieldDireccion.getText();
             double costoBase = Double.parseDouble(textFieldCostoBase.getText());
@@ -223,7 +224,6 @@ public class PedidoController {
             char estadoPedido = obtenerEstadoPedido();
 
             String rutRepartidor = comboBoxRepartidorAsignado.getValue();
-
             PedidoRepository r = new PedidoRepository();
             repartidorAsignado = r.buscarRepartidor(rutRepartidor);
 
@@ -234,7 +234,7 @@ public class PedidoController {
 
             String tipo = comboBoxTipoEnvio.getValue();
             if (tipo.equals("Programado")) {
-                if (comboBoxJornadaEntrega == null){
+                if (comboBoxJornadaEntrega.getValue() == null){
                     labelMensajeError.setText("DEBE INGRESAR LA JORNADA DE ENTREGA.");
                     return;
                 }
@@ -244,7 +244,7 @@ public class PedidoController {
                 double porcDescuento = Double.parseDouble(textFieldPorcentajeDescuento.getText());
 
                 p = new EnvioProgramado(
-                        0,
+                        id,
                         nombre,
                         direccion,
                         costoBase,
@@ -263,7 +263,7 @@ public class PedidoController {
                 boolean prioridadAlta = checkBoxPrioridadAlta.isSelected();
 
                 p = new EnvioExpress(
-                        0,
+                        id,
                         nombre,
                         direccion,
                         costoBase,
