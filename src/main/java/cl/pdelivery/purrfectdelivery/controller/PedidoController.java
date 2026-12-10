@@ -107,15 +107,6 @@ public class PedidoController {
     public ComboBox<String> comboBoxRepartidorAsignado;
 
     PedidoRepository pr = new PedidoRepository();
-    private ObservableList<Pedido> listaPedidos;
-
-    {
-        try {
-            listaPedidos = FXCollections.observableArrayList(new PedidoRepository().mostrarPedidos());
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @FXML
     public void initialize() throws SQLException {
@@ -160,14 +151,16 @@ public class PedidoController {
         tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         tableColumnCostoTotal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
 
-        tableViewEnvio.setItems(listaPedidos);
+        ObservableList<Pedido> data = FXCollections.observableArrayList(pr.mostrarPedidos());
+        tableViewEnvio.setItems(data);
+
 
         for(Pedido p : tableViewEnvio.getItems()){
             costo += p.getCostoTotal();
         }
 
         labelCostoTotal.setText("$"+costo);
-        labelCantidadEnvios.setText(listaPedidos.size()+"");
+        labelCantidadEnvios.setText(data.size()+"");
 
         }catch (Exception ex){
             labelMensajeError.setText(ex.getMessage());
@@ -396,13 +389,15 @@ public class PedidoController {
             Parent root = fxmlLoader.load();
 
             RegistroPedidoController registroController = fxmlLoader.getController();
-            registroController.recibirDatos(tableViewEnvio.getItems());
+            ObservableList<Pedido> listaPedidos = FXCollections.observableList(pr.mostrarPedidos());
+            registroController.recibirDatos(listaPedidos);
 
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle("Ventana de Registro");
             stage.setScene(new Scene(root));
             stage.showAndWait();
+            cargarTabla();
         } catch (Exception ex){
             labelMensajeError.setText(ex.getMessage());
         }
