@@ -130,6 +130,45 @@ public class PedidoRepository {
         try {
             coneLocal = new Conexion().getCone();
 
+            String sql = "SELECT tipo_envio,nombre_cliente,direccion,costo_base,peso_kg,fecha_registro,fecha_entrega,estado_pedido,rut_repartidor,tiempo_traslado,recargo_urgencia,prioridad_alta,jornada_entrega,requiere_firma,porcentaje_descuento FROM envio WHERE id_pedido=?";
+
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+
+            ps.setInt(1,idBuscar);
+
+            ResultSet rs = ps.executeQuery();
+
+            while(rs.next()){
+
+                String tipoEnvio = rs.getString(1);
+                String nombreCliente = rs.getString(2);
+                String direccion = rs.getString(3);
+                double costoBase = rs.getDouble(4);
+                double pesoKg = rs.getDouble(5);
+                LocalDate fechaRegistro = rs.getDate(6).toLocalDate();
+                LocalDate fechaEntrega = rs.getDate(7).toLocalDate();
+                char estadoPedido = rs.getString(8).charAt(0);
+                String rutRepartidor = rs.getString(9);
+
+                Repartidor repartidorEncontrado = buscarRepartidor(rutRepartidor);
+
+                if(tipoEnvio.equals("Express")){
+                    double tiempoTraslado = rs.getDouble(10);
+                    double recargoUrgencia = rs.getDouble(11);
+                    boolean prioridadAlta = rs.getBoolean(12);
+
+                    p = new EnvioExpress(idBuscar,nombreCliente,direccion,costoBase,pesoKg,fechaRegistro,fechaEntrega,estadoPedido,repartidorEncontrado,tiempoTraslado,recargoUrgencia,prioridadAlta);
+
+                }else{
+
+                    char jornadaEntrega = rs.getString(13).charAt(0);
+                    boolean requiereFirma = rs.getBoolean(14);
+                    double porcentajeDescuento = rs.getDouble(15);
+
+                    p = new EnvioProgramado(idBuscar,nombreCliente,direccion,costoBase,pesoKg,fechaRegistro,fechaEntrega,estadoPedido,repartidorEncontrado,jornadaEntrega,requiereFirma,porcentajeDescuento);
+
+                }
+            }
 
         }catch (Exception ex){
             System.err.println(ex.getMessage());

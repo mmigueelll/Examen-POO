@@ -1,6 +1,9 @@
 package cl.pdelivery.purrfectdelivery.controller;
 
+import cl.pdelivery.purrfectdelivery.model.EnvioExpress;
+import cl.pdelivery.purrfectdelivery.model.EnvioProgramado;
 import cl.pdelivery.purrfectdelivery.model.Pedido;
+import cl.pdelivery.purrfectdelivery.model.Repartidor;
 import cl.pdelivery.purrfectdelivery.repository.PedidoRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -14,6 +17,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.sql.SQLException;
+import java.time.LocalDate;
 
 public class PedidoController {
 
@@ -70,7 +76,7 @@ public class PedidoController {
     @FXML
     public DatePicker datePickerFechaEntrega;
     @FXML
-    public ComboBox<Character> comboBoxEstadoEnvio; // PUEDE MOSTRAR EL NOMBRE ENTERO PERO SIGUE SIENDO CHAR
+    public ComboBox<String> comboBoxEstadoEnvio; // PUEDE MOSTRAR EL NOMBRE ENTERO PERO SIGUE SIENDO CHAR
     @FXML
     public Label labelTiempoTraslado;
     @FXML
@@ -84,7 +90,7 @@ public class PedidoController {
     @FXML
     public Label labelJornadaEntrega;
     @FXML
-    public ComboBox<Character> comboBoxJornadaEntrega;
+    public ComboBox<String> comboBoxJornadaEntrega;
     @FXML
     public CheckBox checkBoxRequiereFirma;
     @FXML
@@ -103,12 +109,11 @@ public class PedidoController {
     PedidoRepository pr = new PedidoRepository();
 
     @FXML
-    public void initialize(){
+    public void initialize() throws SQLException {
         cargarTabla();
-        comboBoxJornadaEntrega.getItems().addAll('M', 'T', 'N');
-
-        comboBoxEstadoEnvio.getItems().addAll('P', 'E', 'C');
-
+        comboBoxJornadaEntrega.getItems().addAll("Mañana", "Tarde", "Noche");
+        comboBoxEstadoEnvio.getItems().addAll("Pendiente", "Entregado", "Cancelado");
+        comboBoxRepartidorAsignado.getItems().addAll(new PedidoRepository().obtenerRutRepartidores());
 
         comboBoxTipoEnvio.getItems().addAll("Express","Programado");
         comboBoxTipoEnvio.setOnAction(event -> {
@@ -136,20 +141,29 @@ public class PedidoController {
     }
 
     public void cargarTabla(){
+        double costo = 0;
         try {
 
         tableColumnID.setCellValueFactory(new PropertyValueFactory<>("idPedido"));
         tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         tableColumnNombreCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCliente"));
         tableColumnRutRepartidor.setCellValueFactory(new PropertyValueFactory<>("rutRepartidor"));
-        tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estadoPedido"));
+        tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         tableColumnCostoTotal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
 
         ObservableList<Pedido> data = FXCollections.observableArrayList(pr.mostrarPedidos());
         tableViewEnvio.setItems(data);
 
+
+        for(Pedido p : tableViewEnvio.getItems()){
+            costo += p.getCostoTotal();
+        }
+
+        labelCostoTotal.setText("$"+costo);
+        labelCantidadEnvios.setText(data.size()+"");
+
         }catch (Exception ex){
-            System.err.println(ex.getMessage());
+            labelMensajeError.setText(ex.getMessage());
         }
     }
 
@@ -182,20 +196,170 @@ public class PedidoController {
 
     @FXML
     protected void modificarPedido() {
+        try {
+            if (comboBoxTipoEnvio.getValue() == null) {
+                labelMensajeError.setText("DEBE SELECCIONAR EL TIPO DE ENVÍO.");
+                return;
+            }
+            if (comboBoxEstadoEnvio.getValue() == null) {
+                labelMensajeError.setText("DEBE SELECCIONAR UN ESTADO DEL ENVÍO.");
+                return;
+            }
 
+            if (comboBoxRepartidorAsignado.getValue() == null){
+                labelMensajeError.setText("DEBE SELECCIONAR UN REPARTIDOR.");
+                return;
+            }
+
+            Repartidor repartidorAsignado;
+            Pedido p;
+
+            String nombre = textFieldNombreCliente.getText();
+            String direccion = textFieldDireccion.getText();
+            double costoBase = Double.parseDouble(textFieldCostoBase.getText());
+            double pesoKg = Double.parseDouble(textFieldPesoKg.getText());
+            LocalDate fechaRegistro = datePickerFechaRegistro.getValue();
+            LocalDate fechaEntrega = datePickerFechaEntrega.getValue();
+            char estadoPedido = obtenerEstadoPedido();
+
+            String rutRepartidor = comboBoxRepartidorAsignado.getValue();
+
+            PedidoRepository r = new PedidoRepository();
+            repartidorAsignado = r.buscarRepartidor(rutRepartidor);
+
+            if (repartidorAsignado == null){
+                labelMensajeError.setText("REPARTIDOR NO EXISTENTE.");
+                return;
+            }
+
+            String tipo = comboBoxTipoEnvio.getValue();
+            if (tipo.equals("Programado")) {
+                if (comboBoxJornadaEntrega == null){
+                    labelMensajeError.setText("DEBE INGRESAR LA JORNADA DE ENTREGA.");
+                    return;
+                }
+
+                char jornadaEntrega = obtenerJornadaEntrega();
+                boolean requiereFirma = checkBoxRequiereFirma.isSelected();
+                double porcDescuento = Double.parseDouble(textFieldPorcentajeDescuento.getText());
+
+                p = new EnvioProgramado(
+                        0,
+                        nombre,
+                        direccion,
+                        costoBase,
+                        pesoKg,
+                        fechaRegistro,
+                        fechaEntrega,
+                        estadoPedido,
+                        repartidorAsignado,
+                        jornadaEntrega,
+                        requiereFirma,
+                        porcDescuento
+                );
+            } else {
+                double tiempoTraslado = Double.parseDouble(textFieldTiempoTraslado.getText());
+                double recargoUrgencia = Double.parseDouble(textFieldRecargoUrgencia.getText());
+                boolean prioridadAlta = checkBoxPrioridadAlta.isSelected();
+
+                p = new EnvioExpress(
+                        0,
+                        nombre,
+                        direccion,
+                        costoBase,
+                        pesoKg,
+                        fechaRegistro,
+                        fechaEntrega,
+                        estadoPedido,
+                        repartidorAsignado,
+                        tiempoTraslado,
+                        recargoUrgencia,
+                        prioridadAlta
+                );
+            }
+
+            boolean resp = pr.modificarPedido(p);
+            if (resp){
+                limpiar();
+                cargarTabla();
+                mostrarMensaje("PEDIDO MODIFICADO");
+            } else {
+                mostrarMensaje("PEDIDO NO MODIFICADO");
+            }
+
+        }catch (NumberFormatException ex) {
+            labelMensajeError.setText("INGRESE VALORES NUMÉRICOS VÁLIDOS.");
+        } catch (Exception ex) {
+            labelMensajeError.setText(ex.getMessage());
+        }
     }
 
     @FXML
     protected void eliminarPedido() {
+        try {
 
+            int idPedido = Integer.parseInt(textFieldId.getText());
+
+            boolean resp = pr.eliminarPedido(idPedido);
+
+            if(resp){
+                limpiar();
+                cargarTabla();
+                mostrarMensaje("PEDIDO ELIMINADO");
+            }else{
+                mostrarMensaje("PEDIDO NO EXISTE");
+            }
+
+        }catch (Exception ex){
+            labelMensajeError.setText(ex.getMessage());
+        }
     }
 
     @FXML
     protected void buscarPedido() {
+        try {
 
-        buttonModificar.setDisable(false);
-        buttonEliminar.setDisable(false);
+            int idPedido = Integer.parseInt(textFieldBuscarID.getText());
 
+            Pedido p = pr.verPedido(idPedido);
+
+            if(p == null){
+                labelMensajeError.setText("DEBE INGRESAR UN ID PARA BUSCAR");
+                return;
+            }
+
+            textFieldId.setText(textFieldBuscarID.getText());
+            comboBoxTipoEnvio.setValue(p.getTipo());
+            comboBoxRepartidorAsignado.setValue(p.getRutRepartidor());
+            textFieldNombreCliente.setText(p.getNombreCliente());
+            textFieldDireccion.setText(p.getDireccion());
+            textFieldCostoBase.setText(p.getCostoBase()+"");
+            textFieldPesoKg.setText(p.getPesoKg()+"");
+            datePickerFechaRegistro.setValue(p.getFechaRegistro());
+            datePickerFechaEntrega.setValue(p.getFechaRegistro());
+            comboBoxEstadoEnvio.setValue(p.getEstado());
+
+            if(p instanceof EnvioExpress exp){
+                textFieldTiempoTraslado.setText(exp.getTiempoTraslado()+"");
+                checkBoxPrioridadAlta.setSelected(exp.isPrioridadAlta());
+                textFieldRecargoUrgencia.setText(exp.getRecargoUrgencia()+"");
+
+            }else if (p instanceof EnvioProgramado pro){
+                comboBoxJornadaEntrega.setValue(pro.getJornada());
+                checkBoxRequiereFirma.setSelected(pro.isRequiereFirma());
+                textFieldPorcentajeDescuento.setText(pro.getPorcentajeDescuento()+"");
+
+            }
+
+            buttonModificar.setDisable(false);
+            buttonEliminar.setDisable(false);
+            datePickerFechaRegistro.setDisable(true);
+
+        }catch (NumberFormatException ex){
+            labelMensajeError.setText("Debe ingresar números en los campos númericos");
+        }catch (Exception ex){
+            labelMensajeError.setText(ex.getMessage());
+        }
     }
 
     @FXML
@@ -213,6 +377,8 @@ public class PedidoController {
         buttonModificar.setDisable(true);
         buttonEliminar.setDisable(true);
         limpiarTipos();
+
+        datePickerFechaRegistro.setDisable(false);
 
     }
 
@@ -232,7 +398,41 @@ public class PedidoController {
             stage.setScene(new Scene(root));
             stage.showAndWait();
         } catch (Exception ex){
-            System.err.println(ex.getMessage());
+            labelMensajeError.setText(ex.getMessage());
         }
+    }
+
+    public char obtenerEstadoPedido(){
+        String seleccion = comboBoxEstadoEnvio.getValue();
+
+        if(seleccion.equals("Pendiente")){
+            return 'P';
+        }
+
+        if(seleccion.equals("Entregado")){
+            return 'E';
+        }
+
+        if(seleccion.equals("Cancelado")) {
+            return 'C';
+        }
+        return ' ';
+    }
+
+    public char obtenerJornadaEntrega(){
+        String seleccion = comboBoxJornadaEntrega.getValue();
+
+        if(seleccion.equals("Mañana")){
+            return 'M';
+        }
+
+        if(seleccion.equals("Tarde")){
+            return 'T';
+        }
+
+        if(seleccion.equals("Noche")) {
+            return 'N';
+        }
+        return ' ';
     }
 }

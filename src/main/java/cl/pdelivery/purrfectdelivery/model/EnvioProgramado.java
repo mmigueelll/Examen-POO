@@ -34,7 +34,7 @@ public class EnvioProgramado extends Pedido{
             jornadaEntrega == 'm' || jornadaEntrega == 't' || jornadaEntrega == 'n'){
                 this.jornadaEntrega = jornadaEntrega;
         } else {
-            System.err.println("La jornada de entrega debe estar entre 'M', 'T' o 'N'.");
+            throw new IllegalArgumentException("La jornada de entrega debe estar entre 'M', 'T' o 'N'.");
         }
     }
 
@@ -46,7 +46,7 @@ public class EnvioProgramado extends Pedido{
         if (porcentajeDescuento >= 0 && porcentajeDescuento <= 100){
             this.porcentajeDescuento = porcentajeDescuento;
         } else {
-            System.err.println("El porcentaje de descuento debe estar entre 0 y 100.");
+            throw new IllegalArgumentException("El porcentaje de descuento debe estar entre 0 y 100.");
         }
     }
 
@@ -72,5 +72,23 @@ public class EnvioProgramado extends Pedido{
     @Override
     public String getTipo() {
         return "Programado";
+    }
+
+    public String getJornada(){
+        String mensaje = "";
+
+        if(this.jornadaEntrega == 'M'){
+            mensaje = "Mañana";
+        }
+
+        if(this.jornadaEntrega == 'T'){
+            mensaje = "Tarde";
+        }
+
+        if(this.jornadaEntrega == 'N'){
+            mensaje = "Noche";
+        }
+
+        return mensaje;
     }
 }

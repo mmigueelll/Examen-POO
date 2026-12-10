@@ -34,7 +34,7 @@ public class EnvioExpress extends Pedido{
         if (tiempoTraslado > 0){
             this.tiempoTraslado = tiempoTraslado;
         } else {
-            System.err.println("Debe ingresar el tiempo de traslado.");
+            throw new IllegalArgumentException("El tiempo de traslado debe ser mayor a 0.");
         }
     }
 
@@ -42,7 +42,7 @@ public class EnvioExpress extends Pedido{
         if (recargoUrgencia >= 5000){
             this.recargoUrgencia = recargoUrgencia;
         } else {
-            System.err.println("El recargo debe ser mínimo 5000 pesos.");
+            throw new IllegalArgumentException("El recargo debe ser mínimo 5000 pesos.");
         }
     }
 

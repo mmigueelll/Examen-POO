@@ -34,11 +34,11 @@ public class RegistroPedidoController {
     @FXML
     public Label labelMensajeError;
     @FXML
-    public ComboBox<Character> comboBoxEstadoEnvio;
+    public ComboBox<String> comboBoxEstadoEnvio;
     @FXML
     public ComboBox<String> comboBoxTipoEnvio;
     @FXML
-    public ComboBox<Character> comboBoxJornadaEntrega;
+    public ComboBox<String> comboBoxJornadaEntrega;
     @FXML
     public DatePicker datePickerFechaEntrega;
     @FXML
@@ -75,8 +75,8 @@ public class RegistroPedidoController {
     @FXML
     public void initialize() throws SQLException {
         comboBoxTipoEnvio.getItems().addAll("Programado", "Express");
-        comboBoxJornadaEntrega.getItems().addAll('M', 'T', 'N');
-        comboBoxEstadoEnvio.getItems().addAll('E', 'P', 'C');
+        comboBoxJornadaEntrega.getItems().addAll("Mañana", "Tarde", "Noche");
+        comboBoxEstadoEnvio.getItems().addAll("Pendiente", "Entregado", "Cancelado");
         comboBoxRepartidor.getItems().addAll(new PedidoRepository().obtenerRutRepartidores());
 
         comboBoxTipoEnvio.setOnAction( e -> {
@@ -126,23 +126,16 @@ public class RegistroPedidoController {
     protected void registrarPedido(){
         try {
             if (comboBoxTipoEnvio.getValue() == null) {
-                labelMensajeError.setText("DEBE INGRESAR EL TIPO DE ENVÍO.");
+                labelMensajeError.setText("DEBE SELECCIONAR EL TIPO DE ENVÍO.");
                 return;
             }
             if (comboBoxEstadoEnvio.getValue() == null) {
-                labelMensajeError.setText("DEBE INGRESAR EL ESTADO DEL ENVÍO.");
+                labelMensajeError.setText("DEBE SELECCIONAR UN ESTADO DEL ENVÍO.");
                 return;
             }
-            if (textFieldNombreCliente.getText() == null || textFieldDireccion.getText() == null) {
-                labelMensajeError.setText("DEBE INGRESAR LOS DATOS DEL CLIENTE.");
-                return;
-            }
-            if (textFieldCostoBase.getText() == null || textFieldPesoKg.getText() == null || datePickerFechaRegistro.getValue() == null || datePickerFechaEntrega.getValue() == null) {
-                labelMensajeError.setText("DEBE INGRESAR LOS DATOS DEL ENVÍO.");
-                return;
-            }
+
             if (comboBoxRepartidor.getValue() == null){
-                labelMensajeError.setText("DEBE INGRESAR EL RUT DEL REPARTIDOR.");
+                labelMensajeError.setText("DEBE SELECCIONAR UN REPARTIDOR.");
                 return;
             }
 
@@ -155,7 +148,7 @@ public class RegistroPedidoController {
             double pesoKg = Double.parseDouble(textFieldPesoKg.getText());
             LocalDate fechaRegistro = datePickerFechaRegistro.getValue();
             LocalDate fechaEntrega = datePickerFechaEntrega.getValue();
-            char estadoPedido = comboBoxEstadoEnvio.getValue();
+            char estadoPedido = obtenerEstadoPedido();
 
             String rutRepartidor = comboBoxRepartidor.getValue();
 
@@ -174,7 +167,7 @@ public class RegistroPedidoController {
                     return;
                 }
 
-                char jornadaEntrega = comboBoxJornadaEntrega.getValue();
+                char jornadaEntrega = obtenerJornadaEntrega();
                 boolean requiereFirma = checkBoxRequiereFirma.isSelected();
                 double porcDescuento = Double.parseDouble(textFieldPorcentajeDescuento.getText());
 
@@ -218,11 +211,9 @@ public class RegistroPedidoController {
                 listaPedidos.add(p);
                 mostrarMensaje("PEDIDO REGISTRADO");
             } else {
-                labelMensajeError.setText("PEDIDO NO REGISTRADO");
+                mostrarMensaje("PEDIDO NO REGISTRADO");
             }
 
-            Stage stage = (Stage) labelMensajeError.getScene().getWindow();
-            stage.close();
         }catch (NumberFormatException ex) {
             labelMensajeError.setText("INGRESE VALORES NUMÉRICOS VÁLIDOS.");
         } catch (Exception ex) {
@@ -271,4 +262,37 @@ public class RegistroPedidoController {
         stage.close();
     }
 
+    public char obtenerEstadoPedido(){
+        String seleccion = comboBoxEstadoEnvio.getValue();
+
+        if(seleccion.equals("Pendiente")){
+            return 'P';
+        }
+
+        if(seleccion.equals("Entregado")){
+            return 'E';
+        }
+
+        if(seleccion.equals("Cancelado")) {
+            return 'C';
+        }
+        return ' ';
+    }
+
+    public char obtenerJornadaEntrega(){
+        String seleccion = comboBoxJornadaEntrega.getValue();
+
+        if(seleccion.equals("Mañana")){
+            return 'M';
+        }
+
+        if(seleccion.equals("Tarde")){
+            return 'T';
+        }
+
+        if(seleccion.equals("Noche")) {
+            return 'N';
+        }
+        return ' ';
+    }
 }
