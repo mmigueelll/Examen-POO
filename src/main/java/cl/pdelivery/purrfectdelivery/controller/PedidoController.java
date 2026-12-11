@@ -106,11 +106,38 @@ public class PedidoController {
     public Label labelMensajeError;
     @FXML
     public ComboBox<String> comboBoxRepartidorAsignado;
+    @FXML
+    public Label labelIdEnvio;
+    @FXML
+    public Label labelTipoEnvio;
+    @FXML
+    public Label labelNombreCliente;
+    @FXML
+    public Label labelDireccion;
+    @FXML
+    public Label labelCostoBase;
+    @FXML
+    public Label labelPesoKg;
+    @FXML
+    public Label labelFechaRegistro;
+    @FXML
+    public Label labelFechaEntrega;
+    @FXML
+    public Label labelEstadoEnvio;
+    @FXML
+    public Label labelRepartidorAsignado;
+    @FXML
+    public Label labelCostoTotalEnvios;
+    @FXML
+    public Label labelTotalEnvios;
+    @FXML
+    public Label labelEstadisticasSistema;
 
     PedidoRepository pr = new PedidoRepository();
 
     @FXML
     public void initialize() throws SQLException {
+        desactivarFormulario();
         cargarTabla();
         comboBoxJornadaEntrega.getItems().addAll("Mañana", "Tarde", "Noche");
         comboBoxEstadoEnvio.getItems().addAll("Pendiente", "Entregado", "Cancelado");
@@ -349,7 +376,6 @@ public class PedidoController {
                 labelMensajeError.setText("NO SE ENCONTRÓ ENVÍO CON EL ID: "+idPedido);
                 return;
             }
-
             labelMensajeError.setText("ENVÍO ENCONTRADO");
 
             textFieldId.setText(textFieldBuscarID.getText());
@@ -377,7 +403,8 @@ public class PedidoController {
 
             buttonModificar.setDisable(false);
             buttonEliminar.setDisable(false);
-            datePickerFechaRegistro.setDisable(true);
+            activarFormulario();
+
 
         }catch (NumberFormatException ex){
             labelMensajeError.setText("DEBE INGRESAR NÚMEROS EN LOS CAMPOS NÚMERICOS");
@@ -402,8 +429,7 @@ public class PedidoController {
         buttonEliminar.setDisable(true);
         labelMensajeError.setText("Sistema preparado");
         limpiarTipos();
-
-        datePickerFechaRegistro.setDisable(false);
+        desactivarFormulario();
 
     }
 
@@ -460,5 +486,53 @@ public class PedidoController {
             return 'N';
         }
         return ' ';
+    }
+
+    public void desactivarFormulario(){
+        labelTipoEnvio.setDisable(true);
+        labelIdEnvio.setDisable(true);
+        labelRepartidorAsignado.setDisable(true);
+        labelNombreCliente.setDisable(true);
+        labelDireccion.setDisable(true);
+        labelCostoBase.setDisable(true);
+        labelPesoKg.setDisable(true);
+        labelFechaRegistro.setDisable(true);
+        labelFechaEntrega.setDisable(true);
+        labelEstadoEnvio.setDisable(true);
+        textFieldId.setDisable(true);
+        buttonLimpiar.setDisable(true);
+        comboBoxTipoEnvio.setDisable(true);
+        comboBoxRepartidorAsignado.setDisable(true);
+        textFieldNombreCliente.setDisable(true);
+        textFieldDireccion.setDisable(true);
+        textFieldCostoBase.setDisable(true);
+        textFieldPesoKg.setDisable(true);
+        datePickerFechaRegistro.setDisable(true);
+        datePickerFechaEntrega.setDisable(true);
+        comboBoxEstadoEnvio.setDisable(true);
+    }
+
+    public void activarFormulario(){
+        labelTipoEnvio.setDisable(false);
+        labelIdEnvio.setDisable(false);
+        labelRepartidorAsignado.setDisable(false);
+        labelNombreCliente.setDisable(false);
+        labelDireccion.setDisable(false);
+        labelCostoBase.setDisable(false);
+        labelPesoKg.setDisable(false);
+        labelFechaRegistro.setDisable(false);
+        labelFechaEntrega.setDisable(false);
+        labelEstadoEnvio.setDisable(false);
+        textFieldId.setDisable(false);
+        buttonLimpiar.setDisable(false);
+        comboBoxTipoEnvio.setDisable(false);
+        comboBoxRepartidorAsignado.setDisable(false);
+        textFieldNombreCliente.setDisable(false);
+        textFieldDireccion.setDisable(false);
+        textFieldCostoBase.setDisable(false);
+        textFieldPesoKg.setDisable(false);
+        datePickerFechaRegistro.setDisable(false);
+        datePickerFechaEntrega.setDisable(false);
+        comboBoxEstadoEnvio.setDisable(false);
     }
 }
