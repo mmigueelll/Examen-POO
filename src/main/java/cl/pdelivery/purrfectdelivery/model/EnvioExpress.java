@@ -46,13 +46,11 @@ public class EnvioExpress extends Pedido{
     }
 
     public void setRecargoUrgencia(double recargoUrgencia) {
-        if (this.prioridadAlta) {
-            this.recargoUrgencia = 10000;
-        } else if (recargoUrgencia >= 5000 && recargoUrgencia < 10000) {
-            this.recargoUrgencia = recargoUrgencia;
-        } else {
-            throw new IllegalArgumentException("EL RECARGO DEBE SER MÍNIMO 5000 Y MENOR A 10000 PESOS.");
+        if (recargoUrgencia < 5000 || recargoUrgencia > 10000) {
+            throw new IllegalArgumentException("EL RECARGO DEBE ESTAR ENTRE 5000 Y 10000 PESOS.");
         }
+        this.recargoUrgencia = recargoUrgencia;
+
     }
 
     public void setPrioridadAlta(boolean prioridadAlta) {
