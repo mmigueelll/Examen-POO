@@ -8,6 +8,13 @@ public class EnvioProgramado extends Pedido{
     private boolean requiereFirma;
     private double porcentajeDescuento;
 
+    public EnvioProgramado(String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor, char jornadaEntrega, boolean requiereFirma, double porcentajeDescuento) {
+        super(nombreCliente, direccion, costoBase, pesoKg, fechaRegistro, fechaEntrega, estadoPedido, repartidor);
+        setJornadaEntrega(jornadaEntrega);
+        this.requiereFirma = requiereFirma;
+        setPorcentajeDescuento(porcentajeDescuento);
+    }
+
     public EnvioProgramado(int idPedido, String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor, char jornadaEntrega, boolean requiereFirma, double porcentajeDescuento) {
         super(idPedido, nombreCliente, direccion, costoBase, pesoKg, fechaRegistro, fechaEntrega, estadoPedido, repartidor);
         setJornadaEntrega(jornadaEntrega);

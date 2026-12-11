@@ -73,7 +73,7 @@
                   <Label fx:id="labelRepartidor" layoutX="35.0" layoutY="108.0" style="-fx-font-size: 16;" text="Repartidor" />
                   <ComboBox fx:id="comboBoxRepartidor" layoutX="160.0" layoutY="108.0" prefWidth="150.0" />
                     </children></Pane>
-            <Label fx:id="labelMensajeError" layoutX="13.0" layoutY="796.0" prefHeight="17.0" prefWidth="850.0" text="* MENSAJES DE ERROR *" textFill="RED" />
+            <Label fx:id="labelMensajeError" layoutX="13.0" layoutY="796.0" prefHeight="17.0" prefWidth="850.0" text=" " />
             </children>
         </Pane>
     </center>

@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.Optional;
 
 public class PedidoController {
 
@@ -76,7 +77,7 @@ public class PedidoController {
     @FXML
     public DatePicker datePickerFechaEntrega;
     @FXML
-    public ComboBox<String> comboBoxEstadoEnvio; // PUEDE MOSTRAR EL NOMBRE ENTERO PERO SIGUE SIENDO CHAR
+    public ComboBox<String> comboBoxEstadoEnvio;
     @FXML
     public Label labelTiempoTraslado;
     @FXML
@@ -98,9 +99,9 @@ public class PedidoController {
     @FXML
     public TextField textFieldPorcentajeDescuento;
     @FXML
-    public Label labelCostoTotal; // se debe actualizar como si fuera acumulador y poniendole $ delante para más bonito
+    public Label labelCostoTotal;
     @FXML
-    public Label labelCantidadEnvios; // se debe actualizar según num envios
+    public Label labelCantidadEnvios;
     @FXML
     public Label labelMensajeError;
     @FXML
@@ -190,8 +191,19 @@ public class PedidoController {
 
     public void mostrarMensaje(String mensaje){
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setTitle("AVISO");
+        alerta.setHeaderText("INFORMACIÓN");
         alerta.setContentText(mensaje);
         alerta.show();
+    }
+
+    public boolean mostrarAvisoEliminar(int idPedido){
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Confirmación de eliminación de Envío");
+        alerta.setHeaderText("¿Desea eliminar el pedido N°"+idPedido+"?");
+        alerta.setContentText("Esta acción borrará el registro del pedido de forma permanente.");
+        Optional<ButtonType> respuesta = alerta.showAndWait();
+        return respuesta.isPresent() && respuesta.get() == ButtonType.OK;
     }
 
     @FXML
@@ -300,15 +312,20 @@ public class PedidoController {
 
             int idPedido = Integer.parseInt(textFieldId.getText());
 
-            boolean resp = pr.eliminarPedido(idPedido);
+            if(mostrarAvisoEliminar(idPedido)){
 
-            if(resp){
-                limpiar();
-                cargarTabla();
-                mostrarMensaje("PEDIDO ELIMINADO");
-            }else{
-                mostrarMensaje("PEDIDO NO EXISTE");
+                boolean resp = pr.eliminarPedido(idPedido);
+
+                if(resp){
+                    limpiar();
+                    cargarTabla();
+                    mostrarMensaje("PEDIDO ELIMINADO");
+                }else{
+                    mostrarMensaje("PEDIDO NO EXISTE");
+                }
+                return;
             }
+            mostrarMensaje("NO SE ELIMINÓ EL PEDIDO");
 
         }catch (Exception ex){
             labelMensajeError.setText(ex.getMessage());
@@ -319,14 +336,21 @@ public class PedidoController {
     protected void buscarPedido() {
         try {
 
+            if(textFieldBuscarID.getText().isEmpty()){
+                labelMensajeError.setText("DEBE INGRESAR UN ID PARA BUSCAR");
+                return;
+            }
+
             int idPedido = Integer.parseInt(textFieldBuscarID.getText());
 
             Pedido p = pr.verPedido(idPedido);
 
             if(p == null){
-                labelMensajeError.setText("DEBE INGRESAR UN ID PARA BUSCAR");
+                labelMensajeError.setText("NO SE ENCONTRÓ ENVÍO CON EL ID: "+idPedido);
                 return;
             }
+
+            labelMensajeError.setText("ENVÍO ENCONTRADO");
 
             textFieldId.setText(textFieldBuscarID.getText());
             comboBoxTipoEnvio.setValue(p.getTipo());
@@ -336,7 +360,7 @@ public class PedidoController {
             textFieldCostoBase.setText(p.getCostoBase()+"");
             textFieldPesoKg.setText(p.getPesoKg()+"");
             datePickerFechaRegistro.setValue(p.getFechaRegistro());
-            datePickerFechaEntrega.setValue(p.getFechaRegistro());
+            datePickerFechaEntrega.setValue(p.getFechaEntrega());
             comboBoxEstadoEnvio.setValue(p.getEstado());
 
             if(p instanceof EnvioExpress exp){
@@ -356,7 +380,7 @@ public class PedidoController {
             datePickerFechaRegistro.setDisable(true);
 
         }catch (NumberFormatException ex){
-            labelMensajeError.setText("Debe ingresar números en los campos númericos");
+            labelMensajeError.setText("DEBE INGRESAR NÚMEROS EN LOS CAMPOS NÚMERICOS");
         }catch (Exception ex){
             labelMensajeError.setText(ex.getMessage());
         }
@@ -376,6 +400,7 @@ public class PedidoController {
         comboBoxEstadoEnvio.setValue(null);
         buttonModificar.setDisable(true);
         buttonEliminar.setDisable(true);
+        labelMensajeError.setText("Sistema preparado");
         limpiarTipos();
 
         datePickerFechaRegistro.setDisable(false);

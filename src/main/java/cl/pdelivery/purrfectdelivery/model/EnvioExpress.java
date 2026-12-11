@@ -8,6 +8,13 @@ public class EnvioExpress extends Pedido{
     private double recargoUrgencia;
     private boolean prioridadAlta;
 
+    public EnvioExpress(String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor, double tiempoTraslado, double recargoUrgencia, boolean prioridadAlta) {
+        super(nombreCliente, direccion, costoBase, pesoKg, fechaRegistro, fechaEntrega, estadoPedido, repartidor);
+        setTiempoTraslado(tiempoTraslado);
+        setRecargoUrgencia(recargoUrgencia);
+        this.prioridadAlta = prioridadAlta;
+    }
+
     public EnvioExpress(int idPedido, String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor, double tiempoTraslado, double recargoUrgencia, boolean prioridadAlta) {
         super(idPedido, nombreCliente, direccion, costoBase, pesoKg, fechaRegistro, fechaEntrega, estadoPedido, repartidor);
         setTiempoTraslado(tiempoTraslado);

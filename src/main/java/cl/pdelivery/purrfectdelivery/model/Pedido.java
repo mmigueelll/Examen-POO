@@ -14,6 +14,17 @@ public abstract class Pedido implements CalcularIva {
     protected char estadoPedido;
     protected Repartidor repartidor;
 
+    public Pedido(String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor) {
+        setNombreCliente(nombreCliente);
+        setDireccion(direccion);
+        setCostoBase(costoBase);
+        setPesoKg(pesoKg);
+        setFechaRegistro(fechaRegistro);
+        setFechaEntrega(fechaEntrega);
+        setEstadoPedido(estadoPedido);
+        this.repartidor = repartidor;
+    }
+
     public Pedido(int idPedido, String nombreCliente, String direccion, double costoBase, double pesoKg, LocalDate fechaRegistro, LocalDate fechaEntrega, char estadoPedido, Repartidor repartidor) {
         this.idPedido = idPedido;
         setNombreCliente(nombreCliente);
@@ -170,7 +181,7 @@ public abstract class Pedido implements CalcularIva {
     }
 
     public double getCostoTotal() {
-        return calcularCostoTotalIva();
+        return Math.round(calcularCostoTotalIva());
     }
 
     public String getRutRepartidor() {

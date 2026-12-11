@@ -172,7 +172,6 @@ public class RegistroPedidoController {
                 double porcDescuento = Double.parseDouble(textFieldPorcentajeDescuento.getText());
 
                 p = new EnvioProgramado(
-                        0,
                         nombre,
                         direccion,
                         costoBase,
@@ -191,7 +190,6 @@ public class RegistroPedidoController {
                 boolean prioridadAlta = checkBoxPrioridadAlta.isSelected();
 
                 p = new EnvioExpress(
-                        0,
                         nombre,
                         direccion,
                         costoBase,
