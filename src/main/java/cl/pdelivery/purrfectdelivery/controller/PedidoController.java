@@ -7,7 +7,6 @@ import cl.pdelivery.purrfectdelivery.model.Repartidor;
 import cl.pdelivery.purrfectdelivery.repository.PedidoRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -17,7 +16,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -459,16 +457,10 @@ public class PedidoController {
 
         if(seleccion.equals("Pendiente")){
             return 'P';
-        }
-
-        if(seleccion.equals("Entregado")){
+        }else if(seleccion.equals("Entregado")){
             return 'E';
         }
-
-        if(seleccion.equals("Cancelado")) {
-            return 'C';
-        }
-        return ' ';
+        return 'C';
     }
 
     public char obtenerJornadaEntrega(){
@@ -476,16 +468,11 @@ public class PedidoController {
 
         if(seleccion.equals("Mañana")){
             return 'M';
-        }
-
-        if(seleccion.equals("Tarde")){
+        }else if(seleccion.equals("Tarde")){
             return 'T';
         }
+        return 'N';
 
-        if(seleccion.equals("Noche")) {
-            return 'N';
-        }
-        return ' ';
     }
 
     public void desactivarFormulario(){

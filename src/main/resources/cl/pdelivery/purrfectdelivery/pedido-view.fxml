@@ -144,7 +144,7 @@
                   <Label fx:id="labelCostoTotal" layoutX="538.0" layoutY="11.0" prefHeight="17.0" prefWidth="140.0" text="\$0" />
                </children>
             </Pane>
-            <Label fx:id="labelMensajeError" layoutX="14.0" layoutY="778.0" prefHeight="20.0" prefWidth="1070.0" style="-fx-font-size: 14;" textFill="RED" />
+            <Label fx:id="labelMensajeError" layoutX="14.0" layoutY="778.0" prefHeight="20.0" prefWidth="1070.0" style="-fx-font-size: 14;" text="Sistema preparado" />
          </children>
       </Pane>
    </center>

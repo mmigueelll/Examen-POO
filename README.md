@@ -5,7 +5,7 @@
 
 _Este proyecto fue hecho con mucha dedicación y cariño._
 
-![alt text](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8mhLn5Qc3MGq2b0TAQ9i09EgF33ttt0GUXxyQ5vAsScwGVxfHZqZggPrF7ZinubGq_sCkMP-QP921-uIDT-rB5TVOPSHDz5_XID3g_cO6WqSUvyNhC6rPS0_C-iuLt6tdniTgAFWNpR46/s800/line_christmas_sweets.png))
+![alt text](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8mhLn5Qc3MGq2b0TAQ9i09EgF33ttt0GUXxyQ5vAsScwGVxfHZqZggPrF7ZinubGq_sCkMP-QP921-uIDT-rB5TVOPSHDz5_XID3g_cO6WqSUvyNhC6rPS0_C-iuLt6tdniTgAFWNpR46/s800/line_christmas_sweets.png)
 
 <div align="center">
 
