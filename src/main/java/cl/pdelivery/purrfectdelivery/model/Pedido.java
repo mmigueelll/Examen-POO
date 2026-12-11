@@ -145,7 +145,7 @@ public abstract class Pedido implements CalcularIva {
                 estadoPedido == 'e' || estadoPedido == 'p' || estadoPedido == 'c') {
             this.estadoPedido = estadoPedido;
         } else {
-            throw new IllegalArgumentException("EL ESTADO DE PEDIDO DEBE ESTAR ENTRE 'E', 'P' o 'C'.");
+            throw new IllegalArgumentException("EL ESTADO DEL PEDIDO DEBE ESTAR ENTRE 'E', 'P' o 'C'.");
         }
     }
 

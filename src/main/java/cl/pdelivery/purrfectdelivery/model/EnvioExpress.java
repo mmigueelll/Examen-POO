@@ -71,11 +71,7 @@ public class EnvioExpress extends Pedido{
     // METODOS
     @Override
     public double calcularTotal() {
-        double costoTotal = super.costoBase;
-
-        if(prioridadAlta){
-            costoTotal += recargoUrgencia;
-        }
+        double costoTotal = super.costoBase + recargoUrgencia;
 
         return costoTotal;
     }

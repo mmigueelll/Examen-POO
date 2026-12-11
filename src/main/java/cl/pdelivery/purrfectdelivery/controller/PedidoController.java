@@ -5,6 +5,9 @@ import cl.pdelivery.purrfectdelivery.model.EnvioProgramado;
 import cl.pdelivery.purrfectdelivery.model.Pedido;
 import cl.pdelivery.purrfectdelivery.model.Repartidor;
 import cl.pdelivery.purrfectdelivery.repository.PedidoRepository;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -16,6 +19,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.Duration;
+
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -130,16 +135,29 @@ public class PedidoController {
     public Label labelTotalEnvios;
     @FXML
     public Label labelEstadisticasSistema;
+    @FXML
+    public Label labelMensajeGato;
+    @FXML
+    public Label labelId;
+    @FXML
+    public Label labelGatito;
 
     PedidoRepository pr = new PedidoRepository();
 
+    private int numFrase = 0;
+    private String[] frases = {
+            "Purrrfect Delivery siempre en marcha!",
+            "Espero te encuentres bien hoy! Miau",
+            "Revisando pedidos con mucho estilo!",
+            "El mejor sistema de gestión de envíos!"
+    };
+
     @FXML
     public void initialize() throws SQLException {
-        desactivarFormulario();
-        cargarTabla();
+        limpiar();
         comboBoxJornadaEntrega.getItems().addAll("Mañana", "Tarde", "Noche");
         comboBoxEstadoEnvio.getItems().addAll("Pendiente", "Entregado", "Cancelado");
-        comboBoxRepartidorAsignado.getItems().addAll(new PedidoRepository().obtenerRutRepartidores());
+        comboBoxRepartidorAsignado.getItems().addAll(pr.obtenerRutRepartidores());
 
         comboBoxTipoEnvio.getItems().addAll("Express","Programado");
         comboBoxTipoEnvio.setOnAction(event -> {
@@ -164,6 +182,13 @@ public class PedidoController {
             }
         });
 
+        labelMensajeGato.setText(frases[0]);
+        Timeline timer = new Timeline(new KeyFrame(Duration.seconds(8), event -> {
+            numFrase = (numFrase + 1) % frases.length;
+            labelMensajeGato.setText(frases[numFrase]);
+        }));
+        timer.setCycleCount(Animation.INDEFINITE);
+        timer.play();
     }
 
     public void cargarTabla(){
@@ -179,14 +204,13 @@ public class PedidoController {
 
         ObservableList<Pedido> data = FXCollections.observableArrayList(pr.mostrarPedidos());
         tableViewEnvio.setItems(data);
-
+        labelCantidadEnvios.setText(data.size()+"");
 
         for(Pedido p : tableViewEnvio.getItems()){
             costo += p.getCostoTotal();
         }
 
         labelCostoTotal.setText("$"+costo);
-        labelCantidadEnvios.setText(data.size()+"");
 
         }catch (Exception ex){
             labelMensajeError.setText(ex.getMessage());
@@ -320,10 +344,14 @@ public class PedidoController {
                 );
             }
 
+            if(pr.verPedido(id).getEstadoPedido() == 'E' && obtenerEstadoPedido() == 'P'){
+                labelMensajeError.setText("EL ESTADO DEL PEDIDO NO PUEDE VOLVER A SER PENDIENTE");
+                return;
+            }
+
             boolean resp = pr.modificarPedido(p);
             if (resp){
                 limpiar();
-                cargarTabla();
                 mostrarMensaje("PEDIDO MODIFICADO");
             } else {
                 mostrarMensaje("PEDIDO NO MODIFICADO");
@@ -348,7 +376,6 @@ public class PedidoController {
 
                 if(resp){
                     limpiar();
-                    cargarTabla();
                     mostrarMensaje("PEDIDO ELIMINADO");
                 }else{
                     mostrarMensaje("PEDIDO NO EXISTE");
@@ -406,11 +433,15 @@ public class PedidoController {
 
             ObservableList<Pedido> data = FXCollections.observableArrayList(p);
             tableViewEnvio.setItems(data);
+            labelCantidadEnvios.setText(data.size()+"");
 
-            buttonModificar.setDisable(false);
-            buttonEliminar.setDisable(false);
             activarFormulario();
 
+            if(p.getEstadoPedido() == 'C'){
+                comboBoxEstadoEnvio.setDisable(true);
+                buttonModificar.setDisable(true);
+                buttonEliminar.setDisable(true);
+            }
 
         }catch (NumberFormatException ex){
             labelMensajeError.setText("DEBE INGRESAR NÚMEROS EN LOS CAMPOS NÚMERICOS");
@@ -434,10 +465,9 @@ public class PedidoController {
         comboBoxEstadoEnvio.setValue(null);
         buttonModificar.setDisable(true);
         buttonEliminar.setDisable(true);
-        labelMensajeError.setText("Sistema preparado");
+        labelMensajeError.setText("");
         limpiarTipos();
         desactivarFormulario();
-
         cargarTabla();
     }
 
@@ -497,7 +527,6 @@ public class PedidoController {
         labelFechaEntrega.setDisable(true);
         labelEstadoEnvio.setDisable(true);
         textFieldId.setDisable(true);
-        buttonLimpiar.setDisable(true);
         comboBoxTipoEnvio.setDisable(true);
         comboBoxRepartidorAsignado.setDisable(true);
         textFieldNombreCliente.setDisable(true);
@@ -521,7 +550,6 @@ public class PedidoController {
         labelFechaEntrega.setDisable(false);
         labelEstadoEnvio.setDisable(false);
         textFieldId.setDisable(false);
-        buttonLimpiar.setDisable(false);
         comboBoxTipoEnvio.setDisable(false);
         comboBoxRepartidorAsignado.setDisable(false);
         textFieldNombreCliente.setDisable(false);
@@ -531,5 +559,7 @@ public class PedidoController {
         datePickerFechaRegistro.setDisable(false);
         datePickerFechaEntrega.setDisable(false);
         comboBoxEstadoEnvio.setDisable(false);
+        buttonModificar.setDisable(false);
+        buttonEliminar.setDisable(false);
     }
 }

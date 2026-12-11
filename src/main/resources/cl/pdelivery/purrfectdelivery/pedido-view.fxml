@@ -45,7 +45,7 @@
             </TableView>
             <Pane layoutX="13.0" layoutY="65.0" prefHeight="711.0" prefWidth="370.0" style="-fx-border-color: gray; -fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: #EDFFFA;">
                <children>
-                  <Button fx:id="buttonLimpiar" layoutX="218.0" layoutY="9.0" mnemonicParsing="false" onAction="#limpiar" prefHeight="27.0" prefWidth="138.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="LIMPIAR FORMULARIO" />
+                  <Button fx:id="buttonLimpiar" layoutX="243.0" layoutY="9.0" mnemonicParsing="false" onAction="#limpiar" prefHeight="27.0" prefWidth="113.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="LIMPIAR TODO" />
                   <Button fx:id="buttonModificar" disable="true" layoutX="14.0" layoutY="671.0" mnemonicParsing="false" onAction="#modificarPedido" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="MODIFICAR" />
                   <Button fx:id="buttonEliminar" disable="true" layoutX="277.0" layoutY="671.0" mnemonicParsing="false" onAction="#eliminarPedido" prefHeight="25.0" prefWidth="79.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="ELIMINAR" />
                   <Label fx:id="labelIdEnvio" layoutX="9.0" layoutY="14.0" style="-fx-font-weight: bold;" text="ID envío buscado" />
@@ -144,7 +144,29 @@
                   <Label fx:id="labelCostoTotal" layoutX="538.0" layoutY="11.0" prefHeight="17.0" prefWidth="140.0" text="\$0" />
                </children>
             </Pane>
-            <Label fx:id="labelMensajeError" layoutX="14.0" layoutY="778.0" prefHeight="20.0" prefWidth="1070.0" style="-fx-font-size: 14;" text="Sistema preparado" />
+            <Label fx:id="labelMensajeError" layoutX="14.0" layoutY="778.0" prefHeight="20.0" prefWidth="1070.0" style="-fx-font-size: 12; -fx-font-weight: bold;" textFill="RED" />
+            <Label fx:id="labelGatito" layoutX="729.0" layoutY="681.0" prefHeight="107.0" prefWidth="85.0" style="-fx-font-size: 80;" text="🐱" textFill="#2f9c9e" />
+            <Ellipse fill="#f5f5f5" layoutX="964.0" layoutY="697.0" radiusX="120.0" radiusY="43.0" stroke="#2f9c9e" strokeType="INSIDE" />
+            <Ellipse fill="WHITESMOKE" layoutX="844.0" layoutY="718.0" radiusX="23.0" radiusY="14.0" stroke="#2f9c9e" strokeType="INSIDE" />
+            <Ellipse fill="WHITESMOKE" layoutX="814.0" layoutY="729.0" radiusX="17.0" radiusY="11.0" stroke="#2f9c9e" strokeType="INSIDE" />
+            <Label fx:id="labelMensajeGato" layoutX="857.0" layoutY="688.0" style="-fx-font-weight: bold; -fx-font-size: 12;" text="Purrrfect Delivery siempre en marcha!">
+               <textFill>
+                  <LinearGradient endX="1.0" endY="1.0">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.18431372940540314" green="0.6117647290229797" blue="0.6196078658103943" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.20000000298023224" green="0.6745098233222961" blue="0.6823529601097107" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </textFill>
+            </Label>
          </children>
       </Pane>
    </center>
