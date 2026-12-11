@@ -361,7 +361,7 @@ public class PedidoController {
     protected void buscarPedido() {
         try {
 
-            if(textFieldBuscarID.getText().isEmpty()){
+            if(textFieldBuscarID.getText().isBlank()){
                 labelMensajeError.setText("DEBE INGRESAR UN ID PARA BUSCAR");
                 return;
             }
@@ -399,6 +399,9 @@ public class PedidoController {
 
             }
 
+            ObservableList<Pedido> data = FXCollections.observableArrayList(p);
+            tableViewEnvio.setItems(data);
+
             buttonModificar.setDisable(false);
             buttonEliminar.setDisable(false);
             activarFormulario();
@@ -420,6 +423,7 @@ public class PedidoController {
         textFieldDireccion.clear();
         textFieldCostoBase.clear();
         textFieldPesoKg.clear();
+        textFieldBuscarID.clear();
         datePickerFechaRegistro.setValue(null);
         datePickerFechaEntrega.setValue(null);
         comboBoxEstadoEnvio.setValue(null);
@@ -429,6 +433,7 @@ public class PedidoController {
         limpiarTipos();
         desactivarFormulario();
 
+        cargarTabla();
     }
 
     @FXML

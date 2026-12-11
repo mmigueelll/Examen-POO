@@ -41,7 +41,7 @@ public class EnvioProgramado extends Pedido{
             jornadaEntrega == 'm' || jornadaEntrega == 't' || jornadaEntrega == 'n'){
                 this.jornadaEntrega = jornadaEntrega;
         } else {
-            throw new IllegalArgumentException("La jornada de entrega debe estar entre 'M', 'T' o 'N'.");
+            throw new IllegalArgumentException("LA JORNADA DE ENTREGA DEBE ESTAR ENTRE 'M', 'T' o 'N'.");
         }
     }
 
@@ -53,7 +53,7 @@ public class EnvioProgramado extends Pedido{
         if (porcentajeDescuento >= 0 && porcentajeDescuento <= 100){
             this.porcentajeDescuento = porcentajeDescuento;
         } else {
-            throw new IllegalArgumentException("El porcentaje de descuento debe estar entre 0 y 100.");
+            throw new IllegalArgumentException("EL PORCENTAJE DE DESCUENTO DEBE ESTAR ENTRE 0 Y 100.");
         }
     }
 

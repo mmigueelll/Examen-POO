@@ -208,6 +208,7 @@ public class RegistroPedidoController {
             if (res){
                 listaPedidos.add(p);
                 mostrarMensaje("PEDIDO REGISTRADO");
+                limpiar();
             } else {
                 mostrarMensaje("PEDIDO NO REGISTRADO");
             }
@@ -252,6 +253,16 @@ public class RegistroPedidoController {
         checkBoxPrioridadAlta.setDisable(true);
         labelRecargoUrgencia.setDisable(true);
         textFieldRecargoUrgencia.setDisable(true);
+
+        comboBoxTipoEnvio.setValue(null);
+        textFieldNombreCliente.clear();
+        textFieldDireccion.clear();
+        textFieldCostoBase.clear();
+        textFieldPesoKg.clear();
+        datePickerFechaRegistro.setValue(null);
+        datePickerFechaEntrega.setValue(null);
+        comboBoxEstadoEnvio.setValue(null);
+        labelMensajeError.setText("Sistema preparado");
     }
 
     @FXML
@@ -293,4 +304,5 @@ public class RegistroPedidoController {
         }
         return ' ';
     }
+
 }

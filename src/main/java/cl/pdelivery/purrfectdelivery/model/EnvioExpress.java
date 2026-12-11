@@ -41,15 +41,17 @@ public class EnvioExpress extends Pedido{
         if (tiempoTraslado > 0){
             this.tiempoTraslado = tiempoTraslado;
         } else {
-            throw new IllegalArgumentException("El tiempo de traslado debe ser mayor a 0.");
+            throw new IllegalArgumentException("EL TIEMPO DEBE SER MAYOR A 0.");
         }
     }
 
     public void setRecargoUrgencia(double recargoUrgencia) {
-        if (recargoUrgencia >= 5000){
+        if (this.prioridadAlta) {
+            this.recargoUrgencia = 10000;
+        } else if (recargoUrgencia >= 5000 && recargoUrgencia < 10000) {
             this.recargoUrgencia = recargoUrgencia;
         } else {
-            throw new IllegalArgumentException("El recargo debe ser mínimo 5000 pesos.");
+            throw new IllegalArgumentException("EL RECARGO DEBE SER MÍNIMO 5000 Y MENOR A 10000 PESOS.");
         }
     }
 

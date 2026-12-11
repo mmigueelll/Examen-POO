@@ -84,7 +84,7 @@ public abstract class Pedido implements CalcularIva {
         if (nombreCliente != null && !nombreCliente.isEmpty()) {
             this.nombreCliente = nombreCliente;
         } else {
-            throw new IllegalArgumentException("Debe ingresar el nombre del cliente.");
+            throw new IllegalArgumentException("DEBE INGRESAR EL NOMBRE DEL CLIENTE.");
         }
     }
 
@@ -92,7 +92,7 @@ public abstract class Pedido implements CalcularIva {
         if (direccion != null && !direccion.isEmpty()) {
             this.direccion = direccion;
         } else {
-            throw new IllegalArgumentException("Debe ingresar la dirección.");
+            throw new IllegalArgumentException("DEBE INGRESAR LA DIRECCION.");
         }
     }
 
@@ -100,7 +100,7 @@ public abstract class Pedido implements CalcularIva {
         if (costoBase > 0) {
             this.costoBase = costoBase;
         } else {
-            throw new IllegalArgumentException("El costo base debe ser mayor a 0.");
+            throw new IllegalArgumentException("EL COSTO BASE DEBE SER MAYOR A 0.");
         }
     }
 
@@ -108,35 +108,35 @@ public abstract class Pedido implements CalcularIva {
         if (pesoKg > 0) {
             this.pesoKg = pesoKg;
         } else {
-            throw new IllegalArgumentException("El peso debe ser mayor a 0.");
+            throw new IllegalArgumentException("EL PESO (KG) DEBE DER MAYOR A 0.");
         }
     }
 
     public void setFechaRegistro(LocalDate fechaRegistro) {
         if (fechaRegistro == null) {
-            throw new IllegalArgumentException("Debe ingresar la fecha de registro");
+            throw new IllegalArgumentException("DEBE INGRESAR LA FECHA DE REGISTRO.");
         }
 
         if (!fechaRegistro.isAfter(LocalDate.now())) {
             this.fechaRegistro = fechaRegistro;
         } else {
-            throw new IllegalArgumentException("La fecha de registro no puede ser posterior a la fecha actual.");
+            throw new IllegalArgumentException("LA FECHA DE REGISTRO NO PUEDE SER POSTERIOR A LA FECHA ACTUAL.");
         }
     }
 
     public void setFechaEntrega(LocalDate fechaEntrega) {
         if (this.fechaRegistro == null) {
-            throw new IllegalArgumentException("Debe ingresar una fecha de registro primero.");
+            throw new IllegalArgumentException("DEBE INGRESAR UNA FECHA DE REGISTRO PRIMERO.");
         }
 
         if (fechaEntrega == null) {
-            throw new IllegalArgumentException("Debe ingresar la fecha de entrega.");
+            throw new IllegalArgumentException("DEBE INGRESAR LA FECHA DE ENTREGA.");
         }
 
         if (!fechaEntrega.isBefore(fechaRegistro)) {
             this.fechaEntrega = fechaEntrega;
         } else {
-            throw new IllegalArgumentException("La fecha de entrega no puede ser antes de la fecha de registro.");
+            throw new IllegalArgumentException("LA FECHA DE ENTREGA NO PUEDE SER ANTERIOR A LA FECHA DE REGISTRO.");
         }
     }
 
@@ -145,7 +145,7 @@ public abstract class Pedido implements CalcularIva {
                 estadoPedido == 'e' || estadoPedido == 'p' || estadoPedido == 'c') {
             this.estadoPedido = estadoPedido;
         } else {
-            throw new IllegalArgumentException("El Estado del pedido debe estar entre 'E', 'P' o 'C'.");
+            throw new IllegalArgumentException("EL ESTADO DE PEDIDO DEBE ESTAR ENTRE 'E', 'P' o 'C'.");
         }
     }
 
