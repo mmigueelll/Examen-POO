@@ -148,13 +148,13 @@ public abstract class Pedido implements CalcularIva {
         }
 
         if (this.estadoPedido == 'P' && estadoPedido != 'E') {
-            throw new IllegalArgumentException("UN PEDIDO PENDIENTE SOLO PUEDE CAMBIAR A ENTREGADO.");
+            throw new IllegalArgumentException("UN ENVÍO PENDIENTE SOLO PUEDE CAMBIAR A ENTREGADO.");
         }
         if (this.estadoPedido == 'E' && estadoPedido != 'C') {
-            throw new IllegalArgumentException("UN PEDIDO ENTREGADO SOLO PUEDE CAMBIAR A CANCELADO.");
+            throw new IllegalArgumentException("UN ENVÍO ENTREGADO SOLO PUEDE CAMBIAR A CANCELADO.");
         }
         if (this.estadoPedido == 'C') {
-            throw new IllegalArgumentException("UN PEDIDO CANCELADO NO PUEDE CAMBIAR DE ESTADO.");
+            throw new IllegalArgumentException("UN ENVÍO CANCELADO NO PUEDE CAMBIAR DE ESTADO.");
         }
         this.estadoPedido = estadoPedido;
     }

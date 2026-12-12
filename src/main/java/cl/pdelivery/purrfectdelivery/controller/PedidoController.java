@@ -156,6 +156,9 @@ public class PedidoController {
         comboBoxTipoEnvio.getItems().addAll("Express","Programado");
         comboBoxTipoEnvio.setOnAction(event -> {
             String seleccion = comboBoxTipoEnvio.getValue();
+            if (seleccion == null){
+                return;
+            }
             limpiarTipos();
             if(seleccion.equals("Express")){
                 labelTiempoTraslado.setDisable(false);
@@ -178,9 +181,9 @@ public class PedidoController {
 
         String[] frases = {
                 "Purrrfect Delivery\nsiempre en marcha!",
-                "Patitas a la obra...\n¡Hay pedidos que revisar!",
+                "Patitas a la obra...\n¡Hay envíos que revisar!",
                 "Espero te encuentres bien hoy!\nMeow",
-                "Revisando pedidos con mucho\nestilo!",
+                "Revisando envíos con mucho\nestilo!",
                 "El mejor sistema gestor de envíos!"
         };
 
@@ -252,13 +255,13 @@ public class PedidoController {
 
                 if(resp){
                     limpiar();
-                    mostrarMensaje("PEDIDO ELIMINADO");
+                    mostrarMensaje("ENVÍO ELIMINADO");
                 }else{
-                    mostrarMensaje("PEDIDO NO EXISTE");
+                    mostrarMensaje("ENVÍO NO EXISTE");
                 }
                 return;
             }
-            mostrarMensaje("NO SE ELIMINÓ EL PEDIDO");
+            mostrarMensaje("NO SE ELIMINÓ EL ENVÍO");
 
         }catch (Exception ex){
             labelMensajeError.setText(ex.getMessage());
@@ -295,7 +298,7 @@ public class PedidoController {
 
             Pedido pedidoActual = pr.verPedido(id);
             if (pedidoActual == null){
-                labelMensajeError.setText("EL PEDIDO NO EXISTE.");
+                labelMensajeError.setText("EL ENVÍO NO EXISTE.");
                 return;
             }
             char estadoPedido = obtenerEstadoPedido();
@@ -363,9 +366,9 @@ public class PedidoController {
             boolean resp = pr.modificarPedido(p);
             if (resp){
                 limpiar();
-                mostrarMensaje("PEDIDO MODIFICADO");
+                mostrarMensaje("ENVÍO MODIFICADO");
             } else {
-                mostrarMensaje("PEDIDO NO MODIFICADO");
+                mostrarMensaje("ENVÍO NO MODIFICADO");
             }
 
         }catch (NumberFormatException ex) {
@@ -423,6 +426,7 @@ public class PedidoController {
                 comboBoxEstadoEnvio.setDisable(true);
                 buttonModificar.setDisable(true);
                 buttonEliminar.setDisable(true);
+                labelMensajeError.setText("ESTE ENVÍO ESTÁ CANCELADO, NO SE PUEDE ELIMINAR NI MODIFICAR");
             }
 
         }catch (NumberFormatException ex){
@@ -444,8 +448,8 @@ public class PedidoController {
     public boolean mostrarAvisoEliminar(int idPedido){
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
         alerta.setTitle("Confirmación de eliminación de Envío");
-        alerta.setHeaderText("¿Desea eliminar el pedido N°"+idPedido+"?");
-        alerta.setContentText("Esta acción borrará el registro del pedido de forma permanente.");
+        alerta.setHeaderText("¿Desea eliminar el Envío N°"+idPedido+"?");
+        alerta.setContentText("Esta acción borrará el registro del envío de forma permanente.");
         Optional<ButtonType> respuesta = alerta.showAndWait();
         return respuesta.isPresent() && respuesta.get() == ButtonType.OK;
     }

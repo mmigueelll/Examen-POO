@@ -84,6 +84,7 @@ public class RegistroPedidoController {
             if (tipo == null){
                 return;
             }
+            limpiarTipos();
             if (tipo.equals("Programado")){
                 labelDatosEnvioProgramado.setDisable(false);
                 labelJornadaEntrega.setDisable(false);
@@ -91,13 +92,6 @@ public class RegistroPedidoController {
                 checkBoxRequiereFirma.setDisable(false);
                 labelPorcentajeDescuento.setDisable(false);
                 textFieldPorcentajeDescuento.setDisable(false);
-
-                labelDatosEnvioExpress.setDisable(true);
-                labelTiempoTraslado.setDisable(true);
-                textFieldTiempoTraslado.setDisable(true);
-                checkBoxPrioridadAlta.setDisable(true);
-                labelRecargoUrgencia.setDisable(true);
-                textFieldRecargoUrgencia.setDisable(true);
             } else {
                 labelDatosEnvioExpress.setDisable(false);
                 labelTiempoTraslado.setDisable(false);
@@ -106,12 +100,6 @@ public class RegistroPedidoController {
                 labelRecargoUrgencia.setDisable(false);
                 textFieldRecargoUrgencia.setDisable(false);
 
-                labelDatosEnvioProgramado.setDisable(true);
-                labelJornadaEntrega.setDisable(true);
-                comboBoxJornadaEntrega.setDisable(true);
-                checkBoxRequiereFirma.setDisable(true);
-                labelPorcentajeDescuento.setDisable(true);
-                textFieldPorcentajeDescuento.setDisable(true);
             }
         });
     }
@@ -211,10 +199,10 @@ public class RegistroPedidoController {
             boolean res = new PedidoRepository().registrarPedido(p);
             if (res){
                 listaPedidos.add(p);
-                mostrarMensaje("PEDIDO REGISTRADO");
                 limpiar();
+                mostrarMensaje("ENVÍO REGISTRADO");
             } else {
-                mostrarMensaje("PEDIDO NO REGISTRADO");
+                mostrarMensaje("ENVÍO NO REGISTRADO");
             }
 
         }catch (NumberFormatException ex) {
@@ -270,41 +258,31 @@ public class RegistroPedidoController {
         alerta.show();
     }
 
-    @FXML
-    protected void limpiar(){
-        comboBoxTipoEnvio.setValue(null);
-        comboBoxRepartidor.setValue(null);
-        textFieldNombreCliente.setText("");
-        textFieldDireccion.setText("");
-        textFieldCostoBase.setText("");
-        textFieldPesoKg.setText("");
-        datePickerFechaRegistro.setValue(null);
-        datePickerFechaEntrega.setValue(null);
-        comboBoxEstadoEnvio.setValue(null);
-
-        textFieldTiempoTraslado.setText("");
-        checkBoxPrioridadAlta.setSelected(false);
-        textFieldRecargoUrgencia.setText("");
-
-        comboBoxJornadaEntrega.setValue(null);
-        checkBoxRequiereFirma.setSelected(false);
-        textFieldPorcentajeDescuento.setText("");
-
-        labelDatosEnvioProgramado.setDisable(true);
-        labelJornadaEntrega.setDisable(true);
-        comboBoxJornadaEntrega.setDisable(true);
-        checkBoxRequiereFirma.setDisable(true);
-        labelPorcentajeDescuento.setDisable(true);
-        textFieldPorcentajeDescuento.setDisable(true);
-
-        labelDatosEnvioExpress.setDisable(true);
+    public void limpiarTipos(){
         labelTiempoTraslado.setDisable(true);
         textFieldTiempoTraslado.setDisable(true);
-        checkBoxPrioridadAlta.setDisable(true);
+        textFieldTiempoTraslado.clear();
         labelRecargoUrgencia.setDisable(true);
         textFieldRecargoUrgencia.setDisable(true);
+        textFieldRecargoUrgencia.clear();
+        checkBoxPrioridadAlta.setDisable(true);
+        checkBoxPrioridadAlta.setSelected(false);
+        labelJornadaEntrega.setDisable(true);
+        comboBoxJornadaEntrega.setDisable(true);
+        comboBoxJornadaEntrega.setValue(null);
+        labelPorcentajeDescuento.setDisable(true);
+        textFieldPorcentajeDescuento.setDisable(true);
+        textFieldPorcentajeDescuento.clear();
+        checkBoxRequiereFirma.setDisable(true);
+        checkBoxRequiereFirma.setSelected(false);
+        labelDatosEnvioExpress.setDisable(true);
+        labelDatosEnvioProgramado.setDisable(true);
+    }
 
+    @FXML
+    protected void limpiar() {
         comboBoxTipoEnvio.setValue(null);
+        comboBoxRepartidor.setValue(null);
         textFieldNombreCliente.clear();
         textFieldDireccion.clear();
         textFieldCostoBase.clear();
@@ -312,6 +290,8 @@ public class RegistroPedidoController {
         datePickerFechaRegistro.setValue(null);
         datePickerFechaEntrega.setValue(null);
         comboBoxEstadoEnvio.setValue(null);
+        labelMensajeError.setText("");
+        limpiarTipos();
     }
 
 }
