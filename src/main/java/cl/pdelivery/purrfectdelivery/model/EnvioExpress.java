@@ -50,7 +50,6 @@ public class EnvioExpress extends Pedido{
             throw new IllegalArgumentException("EL RECARGO DEBE ESTAR ENTRE 5000 Y 10000 PESOS.");
         }
         this.recargoUrgencia = recargoUrgencia;
-
     }
 
     public void setPrioridadAlta(boolean prioridadAlta) {

@@ -108,7 +108,7 @@ public abstract class Pedido implements CalcularIva {
         if (pesoKg > 0) {
             this.pesoKg = pesoKg;
         } else {
-            throw new IllegalArgumentException("EL PESO (KG) DEBE DER MAYOR A 0.");
+            throw new IllegalArgumentException("EL PESO (KG) DEBE SER MAYOR A 0.");
         }
     }
 
@@ -120,7 +120,7 @@ public abstract class Pedido implements CalcularIva {
         if (!fechaRegistro.isAfter(LocalDate.now())) {
             this.fechaRegistro = fechaRegistro;
         } else {
-            throw new IllegalArgumentException("LA FECHA DE REGISTRO NO PUEDE SER POSTERIOR A LA FECHA ACTUAL.");
+            throw new IllegalArgumentException("LA FECHA DE REGISTRO NO DEBE SER POSTERIOR A LA FECHA ACTUAL.");
         }
     }
 

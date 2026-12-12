@@ -203,6 +203,11 @@ public class RegistroPedidoController {
                 );
             }
 
+            if(p.getFechaRegistro().isBefore(LocalDate.now())){
+                labelMensajeError.setText("LA FECHA DE REGISTRO NO DEBE SER ANTERIOR A LA FECHA ACTUAL");
+                return;
+            }
+
             boolean res = new PedidoRepository().registrarPedido(p);
             if (res){
                 listaPedidos.add(p);

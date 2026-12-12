@@ -145,12 +145,6 @@ public class PedidoController {
     PedidoRepository pr = new PedidoRepository();
 
     private int numFrase = 0;
-    private String[] frases = {
-            "Purrrfect Delivery siempre en marcha!",
-            "Espero te encuentres bien hoy! Miau",
-            "Revisando pedidos con mucho estilo!",
-            "El mejor sistema de gestión de envíos!"
-    };
 
     @FXML
     public void initialize() throws SQLException {
@@ -163,7 +157,7 @@ public class PedidoController {
         comboBoxTipoEnvio.setOnAction(event -> {
             String seleccion = comboBoxTipoEnvio.getValue();
             limpiarTipos();
-            if("Express".equals(seleccion)){
+            if(seleccion.equals("Express")){
                 labelTiempoTraslado.setDisable(false);
                 labelRecargoUrgencia.setDisable(false);
                 textFieldTiempoTraslado.setDisable(false);
@@ -181,6 +175,14 @@ public class PedidoController {
 
             }
         });
+
+        String[] frases = {
+                "Purrrfect Delivery\nsiempre en marcha!",
+                "Patitas a la obra...\n¡Hay pedidos que revisar!",
+                "Espero te encuentres bien hoy!\nMeow",
+                "Revisando pedidos con mucho\nestilo!",
+                "El mejor sistema gestor de envíos!"
+        };
 
         labelMensajeGato.setText(frases[0]);
         Timeline timer = new Timeline(new KeyFrame(Duration.seconds(8), event -> {
