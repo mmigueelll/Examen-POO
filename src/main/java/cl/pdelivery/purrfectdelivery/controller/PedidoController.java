@@ -217,42 +217,50 @@ public class PedidoController {
         }
     }
 
-    public void limpiarTipos(){
-        labelTiempoTraslado.setDisable(true);
-        labelRecargoUrgencia.setDisable(true);
-        textFieldTiempoTraslado.setDisable(true);
-        textFieldTiempoTraslado.clear();
-        textFieldRecargoUrgencia.setDisable(true);
-        textFieldRecargoUrgencia.clear();
-        checkBoxPrioridadAlta.setDisable(true);
-        checkBoxPrioridadAlta.setSelected(false);
+    @FXML
+    public void IrAregistrarPedido() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cl/pdelivery/purrfectdelivery/registro-pedido-view.fxml"));
+            Parent root = fxmlLoader.load();
 
-        labelJornadaEntrega.setDisable(true);
-        labelPorcentajeDescuento.setDisable(true);
-        comboBoxJornadaEntrega.setDisable(true);
-        comboBoxJornadaEntrega.setValue(null);
-        textFieldPorcentajeDescuento.setDisable(true);
-        textFieldPorcentajeDescuento.clear();
-        checkBoxRequiereFirma.setDisable(true);
-        checkBoxRequiereFirma.setSelected(false);
+            RegistroPedidoController registroController = fxmlLoader.getController();
+            ObservableList<Pedido> listaPedidos = FXCollections.observableList(pr.mostrarPedidos());
+            registroController.recibirDatos(listaPedidos);
 
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Ventana de Registro");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+            cargarTabla();
+        } catch (Exception ex){
+            labelMensajeError.setText(ex.getMessage());
+        }
     }
 
-    public void mostrarMensaje(String mensaje){
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setTitle("AVISO");
-        alerta.setHeaderText("INFORMACIÓN");
-        alerta.setContentText(mensaje);
-        alerta.show();
-    }
+    @FXML
+    protected void eliminarPedido() {
+        try {
 
-    public boolean mostrarAvisoEliminar(int idPedido){
-        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
-        alerta.setTitle("Confirmación de eliminación de Envío");
-        alerta.setHeaderText("¿Desea eliminar el pedido N°"+idPedido+"?");
-        alerta.setContentText("Esta acción borrará el registro del pedido de forma permanente.");
-        Optional<ButtonType> respuesta = alerta.showAndWait();
-        return respuesta.isPresent() && respuesta.get() == ButtonType.OK;
+            int idPedido = Integer.parseInt(textFieldId.getText());
+
+            if(mostrarAvisoEliminar(idPedido)){
+
+                boolean resp = pr.eliminarPedido(idPedido);
+
+                if(resp){
+                    limpiar();
+                    mostrarMensaje("PEDIDO ELIMINADO");
+                }else{
+                    mostrarMensaje("PEDIDO NO EXISTE");
+                }
+                return;
+            }
+            mostrarMensaje("NO SE ELIMINÓ EL PEDIDO");
+
+        }catch (Exception ex){
+            labelMensajeError.setText(ex.getMessage());
+        }
     }
 
     @FXML
@@ -275,18 +283,24 @@ public class PedidoController {
             Repartidor repartidorAsignado;
             Pedido p;
 
-            int id = Integer.parseInt(textFieldBuscarID.getText());
+            int id = Integer.parseInt(textFieldId.getText());
             String nombre = textFieldNombreCliente.getText();
             String direccion = textFieldDireccion.getText();
             double costoBase = Double.parseDouble(textFieldCostoBase.getText());
             double pesoKg = Double.parseDouble(textFieldPesoKg.getText());
             LocalDate fechaRegistro = datePickerFechaRegistro.getValue();
             LocalDate fechaEntrega = datePickerFechaEntrega.getValue();
+
+            Pedido pedidoActual = pr.verPedido(id);
+            if (pedidoActual == null){
+                labelMensajeError.setText("EL PEDIDO NO EXISTE.");
+                return;
+            }
             char estadoPedido = obtenerEstadoPedido();
+            pedidoActual.setEstadoPedido(estadoPedido);
 
             String rutRepartidor = comboBoxRepartidorAsignado.getValue();
-            PedidoRepository r = new PedidoRepository();
-            repartidorAsignado = r.buscarRepartidor(rutRepartidor);
+            repartidorAsignado = pr.buscarRepartidor(rutRepartidor);
 
             if (repartidorAsignado == null){
                 labelMensajeError.setText("REPARTIDOR NO EXISTENTE.");
@@ -360,31 +374,6 @@ public class PedidoController {
     }
 
     @FXML
-    protected void eliminarPedido() {
-        try {
-
-            int idPedido = Integer.parseInt(textFieldId.getText());
-
-            if(mostrarAvisoEliminar(idPedido)){
-
-                boolean resp = pr.eliminarPedido(idPedido);
-
-                if(resp){
-                    limpiar();
-                    mostrarMensaje("PEDIDO ELIMINADO");
-                }else{
-                    mostrarMensaje("PEDIDO NO EXISTE");
-                }
-                return;
-            }
-            mostrarMensaje("NO SE ELIMINÓ EL PEDIDO");
-
-        }catch (Exception ex){
-            labelMensajeError.setText(ex.getMessage());
-        }
-    }
-
-    @FXML
     protected void buscarPedido() {
         try {
 
@@ -426,10 +415,6 @@ public class PedidoController {
 
             }
 
-            ObservableList<Pedido> data = FXCollections.observableArrayList(p);
-            tableViewEnvio.setItems(data);
-            labelCantidadEnvios.setText(data.size()+"");
-
             activarFormulario();
 
             if(p.getEstadoPedido() == 'C'){
@@ -445,46 +430,22 @@ public class PedidoController {
         }
     }
 
-    @FXML
-    protected void limpiar() {
-        textFieldId.clear();
-        comboBoxTipoEnvio.setValue(null);
-        comboBoxRepartidorAsignado.setValue(null);
-        textFieldNombreCliente.clear();
-        textFieldDireccion.clear();
-        textFieldCostoBase.clear();
-        textFieldPesoKg.clear();
-        textFieldBuscarID.clear();
-        datePickerFechaRegistro.setValue(null);
-        datePickerFechaEntrega.setValue(null);
-        comboBoxEstadoEnvio.setValue(null);
-        buttonModificar.setDisable(true);
-        buttonEliminar.setDisable(true);
-        labelMensajeError.setText("");
-        limpiarTipos();
-        desactivarFormulario();
-        cargarTabla();
+
+    public void mostrarMensaje(String mensaje){
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setTitle("AVISO");
+        alerta.setHeaderText("INFORMACIÓN");
+        alerta.setContentText(mensaje);
+        alerta.show();
     }
 
-    @FXML
-    public void IrAregistrarPedido() {
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cl/pdelivery/purrfectdelivery/registro-pedido-view.fxml"));
-            Parent root = fxmlLoader.load();
-
-            RegistroPedidoController registroController = fxmlLoader.getController();
-            ObservableList<Pedido> listaPedidos = FXCollections.observableList(pr.mostrarPedidos());
-            registroController.recibirDatos(listaPedidos);
-
-            Stage stage = new Stage();
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setTitle("Ventana de Registro");
-            stage.setScene(new Scene(root));
-            stage.showAndWait();
-            cargarTabla();
-        } catch (Exception ex){
-            labelMensajeError.setText(ex.getMessage());
-        }
+    public boolean mostrarAvisoEliminar(int idPedido){
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Confirmación de eliminación de Envío");
+        alerta.setHeaderText("¿Desea eliminar el pedido N°"+idPedido+"?");
+        alerta.setContentText("Esta acción borrará el registro del pedido de forma permanente.");
+        Optional<ButtonType> respuesta = alerta.showAndWait();
+        return respuesta.isPresent() && respuesta.get() == ButtonType.OK;
     }
 
     public char obtenerEstadoPedido(){
@@ -507,7 +468,26 @@ public class PedidoController {
             return 'T';
         }
         return 'N';
+    }
 
+    public void limpiarTipos(){
+        labelTiempoTraslado.setDisable(true);
+        labelRecargoUrgencia.setDisable(true);
+        textFieldTiempoTraslado.setDisable(true);
+        textFieldTiempoTraslado.clear();
+        textFieldRecargoUrgencia.setDisable(true);
+        textFieldRecargoUrgencia.clear();
+        checkBoxPrioridadAlta.setDisable(true);
+        checkBoxPrioridadAlta.setSelected(false);
+
+        labelJornadaEntrega.setDisable(true);
+        labelPorcentajeDescuento.setDisable(true);
+        comboBoxJornadaEntrega.setDisable(true);
+        comboBoxJornadaEntrega.setValue(null);
+        textFieldPorcentajeDescuento.setDisable(true);
+        textFieldPorcentajeDescuento.clear();
+        checkBoxRequiereFirma.setDisable(true);
+        checkBoxRequiereFirma.setSelected(false);
     }
 
     public void desactivarFormulario(){
@@ -531,6 +511,7 @@ public class PedidoController {
         datePickerFechaRegistro.setDisable(true);
         datePickerFechaEntrega.setDisable(true);
         comboBoxEstadoEnvio.setDisable(true);
+        buttonLimpiar.setDisable(true);
     }
 
     public void activarFormulario(){
@@ -556,5 +537,27 @@ public class PedidoController {
         comboBoxEstadoEnvio.setDisable(false);
         buttonModificar.setDisable(false);
         buttonEliminar.setDisable(false);
+        buttonLimpiar.setDisable(false);
+    }
+
+    @FXML
+    protected void limpiar() {
+        textFieldId.clear();
+        comboBoxTipoEnvio.setValue(null);
+        comboBoxRepartidorAsignado.setValue(null);
+        textFieldNombreCliente.clear();
+        textFieldDireccion.clear();
+        textFieldCostoBase.clear();
+        textFieldPesoKg.clear();
+        textFieldBuscarID.clear();
+        datePickerFechaRegistro.setValue(null);
+        datePickerFechaEntrega.setValue(null);
+        comboBoxEstadoEnvio.setValue(null);
+        buttonModificar.setDisable(true);
+        buttonEliminar.setDisable(true);
+        labelMensajeError.setText("");
+        limpiarTipos();
+        desactivarFormulario();
+        cargarTabla();
     }
 }

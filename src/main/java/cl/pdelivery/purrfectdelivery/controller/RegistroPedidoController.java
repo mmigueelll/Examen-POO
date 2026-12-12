@@ -76,7 +76,7 @@ public class RegistroPedidoController {
     public void initialize() throws SQLException {
         comboBoxTipoEnvio.getItems().addAll("Programado", "Express");
         comboBoxJornadaEntrega.getItems().addAll("Mañana", "Tarde", "Noche");
-        comboBoxEstadoEnvio.getItems().addAll("Pendiente", "Entregado", "Cancelado");
+        comboBoxEstadoEnvio.getItems().addAll("Pendiente");
         comboBoxRepartidor.getItems().addAll(new PedidoRepository().obtenerRutRepartidores());
 
         comboBoxTipoEnvio.setOnAction( e -> {
@@ -114,12 +114,6 @@ public class RegistroPedidoController {
                 textFieldPorcentajeDescuento.setDisable(true);
             }
         });
-    }
-
-    public void mostrarMensaje(String mensaje){
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setContentText(mensaje);
-        alerta.show();
     }
 
     @FXML
@@ -226,6 +220,52 @@ public class RegistroPedidoController {
     }
 
     @FXML
+    protected void salirRegistro(){
+        Stage stage = (Stage) buttonVolver.getScene().getWindow();
+        stage.close();
+    }
+
+    public char obtenerEstadoPedido(){
+        String seleccion = comboBoxEstadoEnvio.getValue();
+
+        if(seleccion.equals("Pendiente")){
+            return 'P';
+        }
+
+        if(seleccion.equals("Entregado")){
+            return 'E';
+        }
+
+        if(seleccion.equals("Cancelado")) {
+            return 'C';
+        }
+        return ' ';
+    }
+
+    public char obtenerJornadaEntrega(){
+        String seleccion = comboBoxJornadaEntrega.getValue();
+
+        if(seleccion.equals("Mañana")){
+            return 'M';
+        }
+
+        if(seleccion.equals("Tarde")){
+            return 'T';
+        }
+
+        if(seleccion.equals("Noche")) {
+            return 'N';
+        }
+        return ' ';
+    }
+
+    public void mostrarMensaje(String mensaje){
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setContentText(mensaje);
+        alerta.show();
+    }
+
+    @FXML
     protected void limpiar(){
         comboBoxTipoEnvio.setValue(null);
         comboBoxRepartidor.setValue(null);
@@ -267,46 +307,6 @@ public class RegistroPedidoController {
         datePickerFechaRegistro.setValue(null);
         datePickerFechaEntrega.setValue(null);
         comboBoxEstadoEnvio.setValue(null);
-    }
-
-    @FXML
-    protected void salirRegistro(){
-        Stage stage = (Stage) buttonVolver.getScene().getWindow();
-        stage.close();
-    }
-
-    public char obtenerEstadoPedido(){
-        String seleccion = comboBoxEstadoEnvio.getValue();
-
-        if(seleccion.equals("Pendiente")){
-            return 'P';
-        }
-
-        if(seleccion.equals("Entregado")){
-            return 'E';
-        }
-
-        if(seleccion.equals("Cancelado")) {
-            return 'C';
-        }
-        return ' ';
-    }
-
-    public char obtenerJornadaEntrega(){
-        String seleccion = comboBoxJornadaEntrega.getValue();
-
-        if(seleccion.equals("Mañana")){
-            return 'M';
-        }
-
-        if(seleccion.equals("Tarde")){
-            return 'T';
-        }
-
-        if(seleccion.equals("Noche")) {
-            return 'N';
-        }
-        return ' ';
     }
 
 }

@@ -143,10 +143,6 @@ public abstract class Pedido implements CalcularIva {
     public void setEstadoPedido(char estadoPedido) {
         estadoPedido = Character.toUpperCase(estadoPedido);
 
-        if (estadoPedido != 'P' && estadoPedido != 'E' && estadoPedido != 'C') {
-            throw new IllegalArgumentException("ESTADO INVÁLIDO.");
-        }
-
         if (this.estadoPedido == estadoPedido) {
             return;
         }
