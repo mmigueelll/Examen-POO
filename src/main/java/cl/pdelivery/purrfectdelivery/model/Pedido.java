@@ -141,12 +141,26 @@ public abstract class Pedido implements CalcularIva {
     }
 
     public void setEstadoPedido(char estadoPedido) {
-        if (estadoPedido == 'E' || estadoPedido == 'P' || estadoPedido == 'C' ||
-                estadoPedido == 'e' || estadoPedido == 'p' || estadoPedido == 'c') {
-            this.estadoPedido = estadoPedido;
-        } else {
-            throw new IllegalArgumentException("EL ESTADO DEL PEDIDO DEBE ESTAR ENTRE 'E', 'P' o 'C'.");
+        estadoPedido = Character.toUpperCase(estadoPedido);
+
+        if (estadoPedido != 'P' && estadoPedido != 'E' && estadoPedido != 'C') {
+            throw new IllegalArgumentException("ESTADO INVÁLIDO.");
         }
+
+        if (this.estadoPedido == estadoPedido) {
+            return;
+        }
+
+        if (this.estadoPedido == 'P' && estadoPedido != 'E') {
+            throw new IllegalArgumentException("UN PEDIDO PENDIENTE SOLO PUEDE CAMBIAR A ENTREGADO.");
+        }
+        if (this.estadoPedido == 'E' && estadoPedido != 'C') {
+            throw new IllegalArgumentException("UN PEDIDO ENTREGADO SOLO PUEDE CAMBIAR A CANCELADO.");
+        }
+        if (this.estadoPedido == 'C') {
+            throw new IllegalArgumentException("UN PEDIDO CANCELADO NO PUEDE CAMBIAR DE ESTADO.");
+        }
+        this.estadoPedido = estadoPedido;
     }
 
     public void setRepartidor(Repartidor repartidor) {

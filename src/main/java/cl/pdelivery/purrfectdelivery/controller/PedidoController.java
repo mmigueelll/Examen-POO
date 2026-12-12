@@ -344,11 +344,6 @@ public class PedidoController {
                 );
             }
 
-            if(pr.verPedido(id).getEstadoPedido() == 'E' && obtenerEstadoPedido() == 'P'){
-                labelMensajeError.setText("EL ESTADO DEL PEDIDO NO PUEDE VOLVER A SER PENDIENTE");
-                return;
-            }
-
             boolean resp = pr.modificarPedido(p);
             if (resp){
                 limpiar();
