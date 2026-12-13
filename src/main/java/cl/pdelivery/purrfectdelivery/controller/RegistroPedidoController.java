@@ -66,12 +66,6 @@ public class RegistroPedidoController {
     @FXML
     public ComboBox<String> comboBoxRepartidor;
 
-    private ObservableList<Pedido> listaPedidos;
-
-    public void recibirDatos(ObservableList<Pedido> listaPedidos){
-        this.listaPedidos = listaPedidos;
-    }
-
     @FXML
     public void initialize() throws SQLException {
         comboBoxTipoEnvio.getItems().addAll("Programado", "Express");
@@ -198,7 +192,6 @@ public class RegistroPedidoController {
 
             boolean res = new PedidoRepository().registrarPedido(p);
             if (res){
-                listaPedidos.add(p);
                 limpiar();
                 mostrarMensaje("ENVÍO REGISTRADO");
             } else {

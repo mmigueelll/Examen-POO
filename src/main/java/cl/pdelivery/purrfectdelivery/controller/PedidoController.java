@@ -228,10 +228,6 @@ public class PedidoController {
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cl/pdelivery/purrfectdelivery/registro-pedido-view.fxml"));
             Parent root = fxmlLoader.load();
 
-            RegistroPedidoController registroController = fxmlLoader.getController();
-            ObservableList<Pedido> listaPedidos = FXCollections.observableList(pr.mostrarPedidos());
-            registroController.recibirDatos(listaPedidos);
-
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle("Ventana de Registro");
