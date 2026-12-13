@@ -165,11 +165,6 @@ public class RegistroPedidoController {
                 double recargoUrgencia = Double.parseDouble(textFieldRecargoUrgencia.getText());
                 boolean prioridadAlta = checkBoxPrioridadAlta.isSelected();
 
-                if (prioridadAlta && recargoUrgencia != 10000){
-                    labelMensajeError.setText("EL RECARGO DEBE SER 10000 PESOS");
-                    return;
-                }
-
                 p = new EnvioExpress(
                         nombre,
                         direccion,
