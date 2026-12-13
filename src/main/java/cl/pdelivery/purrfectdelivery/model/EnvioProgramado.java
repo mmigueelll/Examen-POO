@@ -37,9 +37,9 @@ public class EnvioProgramado extends Pedido{
     }
     // SETTER
     public void setJornadaEntrega(char jornadaEntrega) {
-        if (jornadaEntrega == 'M' || jornadaEntrega == 'T' || jornadaEntrega == 'N' ||
-            jornadaEntrega == 'm' || jornadaEntrega == 't' || jornadaEntrega == 'n'){
-                this.jornadaEntrega = jornadaEntrega;
+        jornadaEntrega = Character.toUpperCase(jornadaEntrega);
+        if (jornadaEntrega == 'M' || jornadaEntrega == 'T' || jornadaEntrega == 'N'){
+            this.jornadaEntrega = jornadaEntrega;
         } else {
             throw new IllegalArgumentException("LA JORNADA DE ENTREGA DEBE ESTAR ENTRE 'M', 'T' o 'N'.");
         }
