@@ -38,10 +38,10 @@ public class EnvioExpress extends Pedido{
 
     // SETTER
     public void setTiempoTraslado(double tiempoTraslado) {
-        if (tiempoTraslado > 0){
+        if (tiempoTraslado > 0 && tiempoTraslado <= 720){
             this.tiempoTraslado = tiempoTraslado;
         } else {
-            throw new IllegalArgumentException("EL TIEMPO DEBE SER MAYOR A 0.");
+            throw new IllegalArgumentException("EL TIEMPO DE TRASLADO DEBE ESTAR ENTRE 1 Y 720 MINUTOS.");
         }
     }
 

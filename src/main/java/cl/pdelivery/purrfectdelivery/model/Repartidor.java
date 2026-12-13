@@ -20,7 +20,7 @@ public class Repartidor {
         return rutRepartidor;
     }
 
-    public String getnombreRepartidor() {
+    public String getNombreRepartidor() {
         return nombreRepartidor;
     }
 

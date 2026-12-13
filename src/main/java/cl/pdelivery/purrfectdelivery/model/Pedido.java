@@ -81,7 +81,7 @@ public abstract class Pedido implements CalcularIva {
     }
 
     public void setNombreCliente(String nombreCliente) {
-        if (nombreCliente != null && !nombreCliente.isEmpty()) {
+        if (nombreCliente != null && !nombreCliente.isBlank()) {
             this.nombreCliente = nombreCliente;
         } else {
             throw new IllegalArgumentException("DEBE INGRESAR EL NOMBRE DEL CLIENTE.");
@@ -89,7 +89,7 @@ public abstract class Pedido implements CalcularIva {
     }
 
     public void setDireccion(String direccion) {
-        if (direccion != null && !direccion.isEmpty()) {
+        if (direccion != null && !direccion.isBlank()) {
             this.direccion = direccion;
         } else {
             throw new IllegalArgumentException("DEBE INGRESAR LA DIRECCION.");
